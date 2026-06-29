@@ -17,6 +17,6 @@ function rewriteStoryLinks() {
 }
 
 export default defineConfig({
-  site: 'https://water-digest.example.com',
+  site: 'https://theoar.net',
   markdown: { remarkPlugins: [rewriteStoryLinks] },
 });
