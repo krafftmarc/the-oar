@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title}>
+  <article class="prose">
+    {entry.data.url && (
+      <p class="source-link">Source: <a href={entry.data.url}>{entry.data.source}</a></p>
+    )}
+    <Content />
+  </article>
+  <Comments />
+</Base>

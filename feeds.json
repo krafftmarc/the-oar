@@ -1,0 +1,24 @@
+{
+  "_comment": "California water source feeds. 'fulltext: true' = try to fetch+save the article body (falls back to the feed excerpt if the site blocks scraping). 'fulltext: false' = headline + link + feed blurb only (use for Google News, whose redirect URLs don't scrape well). Curated sources are listed first so they win the max_total_new slots. Government agencies (Water Boards, DWR, USBR) publish no RSS, so they're covered via Google News topic queries below.",
+  "max_items_per_feed": 6,
+  "max_total_new": 20,
+  "feeds": [
+    { "name": "Maven's Notebook", "url": "https://mavensnotebook.com/feed/", "fulltext": true, "section": "news" },
+    { "name": "Circle of Blue",   "url": "https://www.circleofblue.org/feed/", "fulltext": true, "section": "news" },
+    { "name": "SJV Water",        "url": "https://sjvwater.org/feed/", "fulltext": true, "section": "news" },
+    { "name": "ACWA",             "url": "https://www.acwa.com/feed/", "fulltext": true, "section": "news" },
+
+    { "name": "CA Water Blog (UC Davis)", "url": "https://californiawaterblog.com/feed/", "fulltext": true, "section": "research" },
+
+    { "name": "Google News — CA water",      "url": "https://news.google.com/rss/search?q=%22California%20water%22%20(drought%20OR%20conservation%20OR%20%22water%20board%22)%20when%3A3d&hl=en-US&gl=US&ceid=US:en", "fulltext": false },
+    { "name": "Google News — groundwater/SGMA", "url": "https://news.google.com/rss/search?q=California%20groundwater%20OR%20SGMA%20when%3A7d&hl=en-US&gl=US&ceid=US:en", "fulltext": false },
+    { "name": "Google News — Bay-Delta",     "url": "https://news.google.com/rss/search?q=%22Sacramento-San%20Joaquin%20Delta%22%20water%20when%3A7d&hl=en-US&gl=US&ceid=US:en", "fulltext": false },
+    { "name": "Google News — Colorado River","url": "https://news.google.com/rss/search?q=Colorado%20River%20California%20water%20when%3A7d&hl=en-US&gl=US&ceid=US:en", "fulltext": false },
+    { "name": "Google News — state agencies","url": "https://news.google.com/rss/search?q=%22State%20Water%20Resources%20Control%20Board%22%20OR%20%22Department%20of%20Water%20Resources%22%20California%20when%3A7d&hl=en-US&gl=US&ceid=US:en", "fulltext": false },
+
+    { "name": "Google News — water litigation","url": "https://news.google.com/rss/search?q=California%20water%20(lawsuit%20OR%20court%20OR%20ruling%20OR%20judge%20OR%20appeals%20OR%20settlement)%20when%3A14d&hl=en-US&gl=US&ceid=US:en", "fulltext": false, "section": "legal" },
+
+    { "name": "Google News — tribal water rights","url": "https://news.google.com/rss/search?q=California%20tribe%20OR%20tribal%20water%20(rights%20OR%20settlement%20OR%20allocation%20OR%20Colorado%20River%20OR%20groundwater%20OR%20fishing)%20when%3A14d&hl=en-US&gl=US&ceid=US:en", "fulltext": false, "section": "tribal" },
+    { "name": "Google News — tribal water (named tribes)","url": "https://news.google.com/rss/search?q=(Klamath%20OR%20%22Salton%20Sea%22%20OR%20Yurok%20OR%20Karuk%20OR%20Hoopa%20OR%20Pala%20OR%20Quechan)%20tribe%20water%20when%3A14d&hl=en-US&gl=US&ceid=US:en", "fulltext": false, "section": "tribal" }
+  ]
+}

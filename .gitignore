@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Astro site build artifacts & deps
+site/node_modules/
+site/dist/
+site/.astro/
+site/.wrangler/
+
+# Editor / Obsidian vault config
+.obsidian/
+Water Digest/
+
+# Pipeline runtime state (machine-specific; regenerated on run)
+state/
+
+# Secrets (kept in ~/.water_digest.env, outside the repo — never commit)
+*.env
+.env

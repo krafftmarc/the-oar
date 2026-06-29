@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const digests = (await getCollection('digests'))
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+const latest = digests[0];
+const posts = (await getCollection('posts', (p) => p.data.draft !== true))
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+---
+<Base>
+  <blockquote class="epigraph">
+    “A straight oar looks bent in the water. What matters is not only that we see
+    a thing, but <em>how</em> we see it.”
+    <cite>— Montaigne</cite>
+  </blockquote>
+  {posts.length > 0 && (
+    <section class="posts" id="analysis">
+      <h2>✍️ Analysis</h2>
+      <ul class="digest-list">
+        {posts.map((p) => (
+          <li>
+            <a class="digest-link" href={`/post/${p.id}`}>{p.data.title}</a>
+            <span class="meta">{p.data.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <h2 id="digests">📰 Daily Digests</h2>
+  {latest && (
+    <p class="lead">
+      Latest: <a href={`/digest/${latest.id.replace('digest_', '')}`}>{latest.data.title}</a>
+    </p>
+  )}
+  <ul class="digest-list">
+    {digests.map((d) => (
+      <li>
+        <a class="digest-link" href={`/digest/${d.id.replace('digest_', '')}`}>{d.data.title}</a>
+        <span class="meta">{d.data.items} items · {d.data.flagged} 🔔 flagged</span>
+      </li>
+    ))}
+  </ul>
+  {digests.length === 0 && <p>No digests yet. Run <code>build_digest.py</code> to generate one.</p>}
+</Base>

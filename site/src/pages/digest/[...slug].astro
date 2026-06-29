@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const digests = await getCollection('digests');
+  return digests.map((entry) => ({
+    params: { slug: entry.id.replace('digest_', '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title}>
+  <article class="prose">
+    <Content />
+  </article>
+  <p class="back"><a href="/">← All digests</a></p>
+  <Comments />
+</Base>
+
+<script>
+  const article = document.querySelector('.prose');
+  if (article) {
+    const groups: { heading: string; els: Element[] }[] = [];
+    let current: { heading: string; els: Element[] } | null = null;
+    for (const el of Array.from(article.children)) {
+      if (el.tagName === 'HR') {
+        (el as HTMLElement).style.display = 'none';
+        continue;
+      }
+      if (el.tagName === 'H2') {
+        current = { heading: el.textContent ?? '', els: [el] };
+        groups.push(current);
+      } else if (current) {
+        current.els.push(el);
+      }
+    }
+    const promptsGroup = groups.find((g) => g.heading.includes('Blog Writing Prompts'));
+    if (promptsGroup) {
+      promptsGroup.els.forEach((el) => ((el as HTMLElement).style.display = 'none'));
+    }
+    const tabGroups = groups.filter((g) => g !== promptsGroup);
+    if (tabGroups.length > 1) {
+      const nav = document.createElement('div');
+      nav.className = 'digest-tabs';
+      tabGroups.forEach((g, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = g.heading;
+        if (i === 0) btn.classList.add('active');
+        else g.els.forEach((el) => ((el as HTMLElement).style.display = 'none'));
+        btn.addEventListener('click', () => {
+          nav.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          tabGroups.forEach((gg, j) => gg.els.forEach((el) => ((el as HTMLElement).style.display = j === i ? '' : 'none')));
+        });
+        nav.appendChild(btn);
+      });
+      article.insertBefore(nav, tabGroups[0].els[0]);
+    }
+  }
+</script>
