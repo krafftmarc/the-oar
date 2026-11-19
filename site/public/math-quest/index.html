@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1220">
+<title>Number Dojo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1220; --bg2:#151a2e; --panel:#1b2036; --panel2:#232a45; --ink:#f1f3ff; --muted:#9aa3c7; --line:#2f3757;
+  --brand:#ff5a36; --brand-dk:#c23b1c; --accent:#22d3ee; --gold:#fcc419;
+  --good:#37d67a; --good-dk:#1f9d55; --good-bg:#12351f; --warm:#ffb020; --warm-bg:#3a2c10;
+  --shadow:0 2px 0 rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.35); --r:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#24124a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default}
+#app{max-width:780px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{margin:.2em 0;line-height:1.15}
+p{line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:14px 22px;border-radius:16px;font-weight:800;font-size:1.15rem;background:var(--panel2);box-shadow:0 4px 0 #0a0c16;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0c16}
+.btn.primary{background:linear-gradient(180deg,#ff6a3d,#e8401c);color:#fff;box-shadow:0 5px 0 #8e2410}
+.btn.go{background:linear-gradient(180deg,#3ee283,#1fae5c);color:#06210f;box-shadow:0 5px 0 #146c3a}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--muted)}
+.btn.huge{font-size:1.5rem;padding:20px 26px;width:100%;border-radius:20px;letter-spacing:.02em}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;border:1px solid var(--line)}
+.icon-btn{width:48px;height:48px;border-radius:50%;background:var(--panel2);box-shadow:var(--shadow);font-size:1.25rem;display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+input[type=text],input[type=number]{font:inherit;font-size:1.3rem;padding:14px 16px;border-radius:14px;border:2px solid var(--line);width:100%;text-align:center;background:var(--bg2);color:var(--ink)}
+input:focus{outline:none;border-color:var(--accent)}
+
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar .grow{flex:1;min-width:0}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#2f3757;display:block}
+.prog i.ok{background:var(--good)} .prog i.meh{background:var(--warm)} .prog i.now{background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.prog-label{text-align:center;font-weight:800;color:var(--muted)}
+.streak{color:#ff922b}
+
+.qcard{background:linear-gradient(180deg,var(--panel),#171c31);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px 18px 22px;position:relative;overflow:hidden}
+.isl-tag{display:inline-block;background:var(--isl,#444);color:#fff;font-weight:800;padding:6px 14px;border-radius:999px;font-size:.95rem;letter-spacing:.02em}
+.prompt{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 2px;text-align:center}
+.prompt span{font-size:clamp(1.35rem,4.6vw,2rem);font-weight:800}
+.sub{text-align:center;color:var(--muted);font-weight:600;margin:2px 0 4px}
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:20px;margin:8px 0}
+.visual svg{height:170px;max-width:100%}
+.eq{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:900;text-align:center;letter-spacing:.01em}
+.eq .q{display:inline-block;min-width:1.1em;border-bottom:6px solid var(--brand);color:var(--brand)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .08em;font-weight:900}
+.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em .04em}
+.fr>span:last-child{padding:.04em .12em 0}
+.cover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,#2a2150 20%,#141830 100%);border-radius:20px;flex-direction:column;gap:6px}
+.visual.covered .cover{display:flex;animation:pop .25s}
+.cover .cloud{font-size:3.6rem}
+.pair{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pair svg{height:130px}
+.pair .plus{font-size:2.2rem;font-weight:900;color:var(--muted)}
+.fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fig figcaption{font-weight:800;font-size:1.3rem}
+.fig svg{height:110px;max-width:100%}
+.stack{display:flex;flex-direction:column;align-items:center;gap:8px}
+.stack svg{height:auto;width:min(100%,360px)}
+
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:14px}
+.answers.wide{grid-template-columns:1fr 1fr}
+.choice{min-height:86px;border-radius:20px;background:var(--panel2);border:3px solid #39426a;font-size:2.1rem;font-weight:900;box-shadow:0 5px 0 #0a0c16;transition:transform .08s,background .2s,opacity .2s;display:flex;align-items:center;justify-content:center;padding:8px}
+.choice:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #0a0c16}
+.choice svg{height:120px;max-width:100%}
+.choice.good{background:var(--good-bg);border-color:var(--good);box-shadow:0 0 18px rgba(55,214,122,.45);animation:bounce .5s}
+.choice.nope{opacity:.3;animation:wobble .4s}
+.choice.reveal{background:var(--good-bg);border-color:var(--good);animation:pulse 1s infinite}
+.feedback{min-height:2em;text-align:center;font-weight:800;font-size:1.3rem;margin-top:14px}
+.feedback.good{color:var(--good)} .feedback.warm{color:var(--warm)}
+.hintbox{margin-top:10px}
+.hintbox:not(:empty){background:var(--warm-bg);border:1px solid #6b5420;border-radius:18px;padding:14px;text-align:center;animation:pop .25s}
+.hintbox p{font-size:1.15rem;font-weight:600;margin:.4em 0}
+.helpers{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.helpers .btn{font-size:1rem;padding:10px 16px}
+.nline{width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.lineWrap{margin-top:6px}
+table.area,table.chart,table.ratio{border-collapse:collapse;margin:8px auto;font-weight:800;font-size:1.2rem}
+table.area td,table.chart td,table.chart th,table.ratio td{border:2px solid #4a5488;padding:8px 14px;text-align:center}
+table.chart th{font-size:.75rem;color:var(--muted);font-weight:700}
+table.chart td.hl{background:#5b2a0e;color:#ffb38a}
+table.area td:first-child,table.area tr:first-child td{color:var(--accent)}
+.facts{font-size:1.05rem;font-weight:700;margin:4px 0}
+
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stepper{background:var(--panel2);border-radius:18px;padding:12px;text-align:center}
+.stepper h4{margin:0 0 6px;font-size:1rem}
+.stepper .ctrl{display:flex;align-items:center;justify-content:center;gap:12px}
+.stepper .ctrl b{font-size:2.1rem;min-width:1.5em}
+.stepper button{width:56px;height:56px;border-radius:50%;font-size:1.8rem;font-weight:900;background:#2f3863;box-shadow:0 4px 0 #0a0c16}
+.stepper button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0c16}
+.trays{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:8px}
+.tray{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#2a1c14;border:3px solid #ff8a3d;border-radius:16px;padding:8px;width:min(100%,420px);box-shadow:0 0 18px rgba(255,138,61,.2) inset}
+.cell{aspect-ratio:1;border-radius:10px;background:#1a1220;border:2px dashed #7a4a2a;font-size:clamp(1.5rem,6.5vw,2.2rem);display:grid;place-items:center;padding:0}
+.cell.fixed{background:#3a2516;border-style:solid}
+.cell.drop{animation:pop .25s}
+.pile{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:70px}
+.toy{font-size:clamp(1.7rem,7.5vw,2.3rem);padding:2px;line-height:1;transition:transform .1s}
+button.toy:active{transform:scale(1.25)!important}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+.plate{background:var(--panel2);border:3px solid #4a5488;border-radius:24px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10px;box-shadow:0 4px 0 #0a0c16}
+.plate:active{transform:translateY(2px)}
+.plate .face{font-size:2rem}
+.plate .on{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.plate .on .toy{font-size:1.5rem}
+.seq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.bub{min-width:62px;height:62px;padding:0 8px;border-radius:14px;background:#13344a;border:3px solid var(--accent);display:grid;place-items:center;font-size:1.5rem;font-weight:900;transform:rotate(-3deg)}
+.bub:nth-child(4n+1){transform:rotate(3deg)}
+.bub.miss{background:#4a1f10;border-color:var(--brand);color:#ffb38a}
+.hop{font-weight:800;color:var(--muted);font-size:1rem}
+.pattern{font-size:1.6rem;line-height:1.6}
+
+.hello{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hello h1{font-size:1.5rem;flex:1}
+.arena{position:relative;border-radius:26px;min-height:240px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);padding:16px}
+.arena .scene{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:10px 18px;font-size:2.6rem;opacity:.85;pointer-events:none}
+.hero{position:relative;display:flex;align-items:flex-end;gap:4px;margin-bottom:30px;cursor:pointer}
+.hero .ninja{font-size:7rem;line-height:1;display:block;animation:idle 2.4s ease-in-out infinite}
+.hero .weapon{font-size:3.2rem;align-self:center;transform:rotate(-20deg)}
+.hero .pet{font-size:3.4rem;animation:idle 2s ease-in-out infinite reverse}
+.hero.happy .ninja{animation:happy .6s}
+.belt{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 14px;border-radius:8px;font-weight:900;font-size:.85rem;box-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap}
+.rank{position:absolute;left:14px;top:12px;background:rgba(10,12,24,.75);border-radius:14px;padding:8px 12px;font-weight:800;backdrop-filter:blur(4px)}
+.xpbar{height:14px;background:#2a3050;border-radius:999px;overflow:hidden;margin-top:6px;width:160px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#ff6a3d);border-radius:999px;transition:width .6s}
+.bubble{position:absolute;right:14px;top:14px;background:rgba(10,12,24,.8);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;max-width:52%;font-size:.92rem}
+.islands{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.island{border-radius:20px;padding:14px 10px 12px;text-align:center;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.4);position:relative;transition:transform .08s;border:1px solid rgba(255,255,255,.15)}
+.island:active:not(:disabled){transform:translateY(3px)}
+.island .e{font-size:2.4rem}
+.island .n{font-weight:800;font-size:1.02rem}
+.island .lv{font-size:.8rem;font-weight:700;opacity:.9;margin-top:2px}
+.island .bar{height:8px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;margin:6px 6px 0}
+.island .bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.island.fog{filter:grayscale(.85) brightness(.7)}
+.island .badge{position:absolute;top:-8px;right:-6px;background:var(--gold);color:#3b2a00;border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:900}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.nav .btn{flex-direction:column;font-size:.95rem;padding:12px 6px}
+.nav .btn span{font-size:1.7rem}
+.section-title{margin:22px 4px 0;font-size:1.05rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;margin-top:12px}
+.stk{aspect-ratio:1;border-radius:18px;background:var(--panel2);display:grid;place-items:center;font-size:2.5rem;position:relative;border:1px solid var(--line)}
+.stk.rare{background:linear-gradient(135deg,#1e3a5f,#4c2a85);border-color:#7c5cff}
+.stk.legend{background:linear-gradient(135deg,#7a4b00,#a8326e,#4c2a85);border-color:var(--gold);box-shadow:0 0 16px rgba(252,196,25,.35)}
+.stk.none{filter:brightness(0);opacity:.25}
+.stk small{position:absolute;bottom:4px;right:8px;font-size:.8rem;font-weight:800;color:var(--muted)}
+.shopitem{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.shopitem .e{font-size:2.5rem}
+.shopitem.on{outline:3px solid var(--good)}
+.shopitem .price{font-weight:800;color:var(--gold)}
+.chest{font-size:7.5rem;display:block;margin:10px auto;animation:shake 1.2s infinite;cursor:pointer;filter:drop-shadow(0 0 20px rgba(255,170,60,.5))}
+.reveal-stickers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.reveal-stickers .stk{width:120px;font-size:3.8rem;animation:flip .6s both}
+.tag-new{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.8rem;font-weight:900;padding:2px 8px;border-radius:999px}
+.bigstat{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.bigstat .pill{font-size:1.25rem}
+
+#modal{position:fixed;inset:0;background:rgba(5,6,14,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(3px)}
+#modal[hidden]{display:none}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px;max-width:470px;width:100%;text-align:center;animation:pop .3s;max-height:90vh;overflow:auto}
+.big-emoji{font-size:4.6rem;line-height:1.1}
+.mbox h2{font-size:1.6rem}
+.mbox p{font-size:1.1rem}
+
+.ptable{width:100%;border-collapse:collapse;font-size:.92rem}
+.ptable td,.ptable th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mini{height:8px;background:#2a3050;border-radius:99px;overflow:hidden;min-width:70px}
+.mini i{display:block;height:100%;background:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:8px}
+.bars div{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;position:relative;opacity:.85}
+.bars div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.65rem;color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}
+.toggle input[type=checkbox]{width:26px;height:26px}
+.parent p,.parent li{font-size:.95rem}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.float{position:fixed;font-weight:900;font-size:1.5rem;color:var(--gold);pointer-events:none;z-index:61;animation:floatUp 1.1s ease-out forwards;text-shadow:0 2px 0 #000}
+.banner{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:linear-gradient(135deg,#ff6a3d,#c2255c);color:#fff;font-weight:900;font-size:1.6rem;padding:14px 26px;border-radius:18px;z-index:61;pointer-events:none;animation:bannerIn 1.6s ease-out forwards;white-space:nowrap;box-shadow:0 0 40px rgba(255,90,54,.55);letter-spacing:.04em}
+.banner.crit{background:linear-gradient(135deg,#ffd43b,#f59f00);color:#3b2a00;box-shadow:0 0 40px rgba(252,196,25,.6)}
+
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.1)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes wobble{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes happy{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.15) rotate(-12deg)}60%{transform:scale(1.1) rotate(360deg)}100%{transform:scale(1) rotate(360deg)}}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-8deg)}85%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+@keyframes flip{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes floatUp{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-70px);opacity:0}}
+@keyframes bannerIn{0%{transform:translate(-50%,-20px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.08);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media (max-width:420px){.choice{font-size:1.75rem;min-height:76px}.visual svg{height:140px}.hero .ninja{font-size:5.6rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="fx"></canvas>
+<div id="modal" hidden></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Number Dojo — game-like number-sense training, K → 6th grade.
+   Notes for grown-ups reading the source:
+   - Every level shows quantities as objects (throwing stars, gold coins
+     and bars, gem crates, sliced logs, lava number lines) so symbols stay
+     tied to "how much".
+   - No answer timers. "Quick sight" flashes only hide the picture and can
+     always be re-opened.
+   - Mastery = 4 of the last 5 clean first-try answers at a level.
+     Three misses in a row quietly steps back one level.
+   - Runs start with a warm-up he can already do; ~25% of questions are
+     review, keeping the success rate high.
+   - Progress lives in this browser (localStorage); export/import in Grown-ups.
+   ===================================================================== */
+
+const KEY = 'numberDojo.v1';
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = (a, b) => a * b / gcd(a, b);
+
+/* number formatting (decimals and money are stored as integer hundredths/cents to avoid float errors) */
+const fInt = v => v < 0 ? '−' + Math.abs(v) : String(v);
+const fBig = v => v.toLocaleString('en-US');
+const fDec = h => String(parseFloat((h / 100).toFixed(2)));
+const fMoney = c => '$' + (c / 100).toFixed(2);
+const frac = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const fracWord = (n, d) => { const w = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 8: 'eighth', 10: 'tenth', 12: 'twelfth' }[d] || d + 'th'; return `${n} ${n === 1 ? w : w === 'half' ? 'halves' : w + 's'}`; };
+const sayInt = v => v < 0 ? 'negative ' + Math.abs(v) : String(v);
+
+const C = { red: '#ff5a5f', cyan: '#22d3ee', green: '#37d67a', gold: '#fcc419', purple: '#9b7bff', orange: '#ff8a3d', pink: '#ff4d9d', steel: '#c9d1f5' };
+const INK = '#eef1ff', LINE = '#8d97cf', CELL = '#1d2340';
+const T = (x, y, s, size = 30, fill = INK, w = 800) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${w}" fill="${fill}" font-family="Lexend">${s}</text>`;
+
+/* ---------------------------------------------------------------- visual objects */
+/* throwing star token */
+function star(x, y, r, color, label = null) {
+  let d = '';
+  for (let k = 0; k < 8; k++) { const a = (k * 45 - 90) * Math.PI / 180, rr = k % 2 ? r * 0.42 : r; d += (k ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); }
+  let s = `<path d="${d}Z" fill="${color}" stroke="#05060d" stroke-width="${(r * 0.1).toFixed(2)}" stroke-linejoin="round"/>`;
+  if (label == null) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.17).toFixed(1)}" fill="#05060d"/>`;
+  else s += `<text x="${x.toFixed(1)}" y="${(y + r * 0.3).toFixed(1)}" text-anchor="middle" font-size="${(r * 0.85).toFixed(1)}" font-weight="900" fill="#05060d" font-family="Lexend">${label}</text>`;
+  return s;
+}
+const DICE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const dicePts = n => DICE[n].map(i => [20 + 30 * (i % 3), 20 + 30 * Math.floor(i / 3)]);
+function scatterPts(n, w = 120, h = 100, r = 10) {
+  const pts = []; let minD = 2 * r + 7;
+  for (let t = 0; pts.length < n && t < 20000; t++) {
+    const x = r + 3 + Math.random() * (w - 2 * r - 6), y = r + 3 + Math.random() * (h - 2 * r - 6);
+    if (pts.every(([a, b]) => Math.hypot(a - x, b - y) >= minD)) pts.push([x, y]);
+    if (t % 1500 === 1499) minD *= 0.92;
+  }
+  return pts;
+}
+function dotsSVG(pts, { w = 100, h = 100, r = 13, color = C.red, labels = false } = {}) {
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${pts.map(([x, y], i) => star(x, y, r, color, labels ? i + 1 : null)).join('')}</svg>`;
+}
+const dice = (n, color, labels) => dotsSVG(dicePts(n), { color, labels });
+function rowsSVG(n, per = 10, color = C.cyan) {
+  const rows = Math.ceil(n / per); let s = '';
+  for (let i = 0; i < n; i++) s += star(10 + (i % per) * 17, 10 + Math.floor(i / per) * 17, 7, Math.floor(i / per) % 2 ? color : C.gold);
+  for (let r = 0; r < rows; r++) s += T(per * 17 + 18, 15 + r * 17, Math.min(n, (r + 1) * per), 11);
+  return `<svg viewBox="0 0 ${per * 17 + 36} ${rows * 17 + 4}" aria-hidden="true">${s}</svg>`;
+}
+
+/* ten-frame trays (5, 10 or 20 cells) */
+function frameSVG({ cells = 10, groups = [], crossed = 0, limit = null, labels = false } = {}) {
+  const colors = []; groups.forEach(g => { for (let i = 0; i < g.n; i++) colors.push(g.color); });
+  const total = colors.length, frames = cells === 20 ? [[0, 10], [10, 20]] : [[0, cells]];
+  const rows = cells === 5 ? 1 : 2, fh = rows * 20 + 4, H = frames.length * fh + (frames.length - 1) * 8;
+  let s = '';
+  frames.forEach(([a, b], fi) => {
+    const oy = fi * (fh + 8);
+    s += `<rect x="1" y="${oy + 1}" width="102" height="${fh - 2}" rx="4" fill="${CELL}" stroke="${LINE}" stroke-width="2"/>`;
+    for (let i = a; i < b; i++) {
+      const j = i - a, x = 2 + (j % 5) * 20, y = oy + 2 + Math.floor(j / 5) * 20, out = limit != null && i >= limit;
+      s += `<rect x="${x}" y="${y}" width="20" height="20" fill="${out ? '#3a3f5c' : 'none'}" stroke="${LINE}" stroke-width="1"/>`;
+      if (i < total) {
+        const isX = i >= total - crossed;
+        s += `<g opacity="${isX ? 0.3 : 1}">${star(x + 10, y + 10, 8.5, colors[i], labels && !isX ? i + 1 : null)}</g>`;
+        if (isX) s += `<path d="M${x + 3} ${y + 3}L${x + 17} ${y + 17}M${x + 17} ${y + 3}L${x + 3} ${y + 17}" stroke="#ff4d4d" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+    }
+  });
+  return `<svg viewBox="0 0 104 ${H}" aria-hidden="true">${s}</svg>`;
+}
+const frameFor = (n, color = C.cyan, labels = false) => frameSVG({ cells: n > 10 ? 20 : 10, groups: [{ n, color }], labels });
+
+/* gold vault: coins = 1, bars = 10, gem crates = 100, chests = 1000 */
+function blocksSVG(n, { labels = false, hl = null } = {}) {
+  return blocksRaw(Math.floor(n / 1000) % 10, Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10, labels, hl);
+}
+function blocksRaw(th, h, t, o, labels = false, hl = null) {
+  const u = 7, H = 10 * u, top = 4; let x = 4, s = ''; const grp = [];
+  const sk = 'stroke="#05060d" stroke-width="1"';
+  if (th) {
+    const gx = x;
+    for (let i = 0; i < th; i++) {
+      s += `<rect x="${x}" y="${top + 10}" width="${H}" height="${H - 10}" rx="6" fill="#8b4513" ${sk}/><rect x="${x}" y="${top}" width="${H}" height="22" rx="8" fill="#a0522d" ${sk}/><rect x="${x + H / 2 - 6}" y="${top + 16}" width="12" height="14" fill="${C.gold}" ${sk}/>` + T(x + H / 2, top + H - 8, '1000', 13, C.gold, 900);
+      x += H + 8;
+    }
+    grp.push([gx, x - 8, `${th} thousand${th > 1 ? 's' : ''}`]); x += 10;
+  }
+  if (h) {
+    const gx = x;
+    for (let i = 0; i < h; i++) {
+      s += `<rect x="${x}" y="${top}" width="${H}" height="${H}" fill="#7c5cff" ${sk}/>`;
+      for (let k = 1; k < 10; k++) s += `<path d="M${x + k * u} ${top}V${top + H}M${x} ${top + k * u}H${x + H}" stroke="#4b2fc9" stroke-width=".7"/>`;
+      x += H + 8;
+    }
+    grp.push([gx, x - 8, `${h} hundred${h > 1 ? 's' : ''}`]); x += 10;
+  }
+  if (t) {
+    const gx = x;
+    for (let i = 0; i < t; i++) {
+      const fill = hl === 'lastTen' && i === t - 1 ? C.orange : C.gold;
+      s += `<rect x="${x}" y="${top}" width="${u}" height="${H}" rx="1.5" fill="${fill}" ${sk}/>`;
+      for (let k = 1; k < 10; k++) s += `<path d="M${x} ${top + k * u}H${x + u}" stroke="#a07800" stroke-width=".7"/>`;
+      x += u + 5;
+    }
+    grp.push([gx, x - 5, `${t} ten${t > 1 ? 's' : ''}`]); x += 12;
+  }
+  if (o) {
+    const gx = x, cols = Math.ceil(o / 5);
+    for (let i = 0; i < o; i++) { const c = Math.floor(i / 5), r = i % 5; s += `<circle cx="${x + c * (u + 4) + u / 2}" cy="${top + H - u / 2 - r * (u + 4)}" r="${u / 2 + 0.6}" fill="#ffd43b" ${sk}/>`; }
+    x += cols * (u + 4) - 4;
+    grp.push([gx, x, `${o} one${o > 1 ? 's' : ''}`]); x += 4;
+  }
+  if (!th && !h && !t && !o) { s += T(30, top + H / 2, 'empty', 10, '#888'); x = 60; }
+  const W = Math.max(x + 4, 40), TH = top + H + (labels ? 22 : 6);
+  if (labels) grp.forEach(([a, b, txt]) => { s += T((a + b) / 2, top + H + 16, txt, 9); });
+  return `<svg viewBox="0 0 ${W} ${TH}" style="width:min(100%,${Math.round(W * 2.6)}px);height:auto;max-height:190px" aria-hidden="true">${s}</svg>`;
+}
+
+/* equal groups (clans) and arrays */
+function groupsSVG(g, s, labels = false, hlN = 0) {
+  let out = '';
+  for (let i = 0; i < g; i++) {
+    const cx = 50 + i * 100, on = i < hlN;
+    out += `<circle cx="${cx}" cy="50" r="44" fill="${on ? '#3b1d10' : '#161b33'}" stroke="${on ? C.orange : C.gold}" stroke-width="3" stroke-dasharray="6 4"/>`;
+    const pts = s <= 6 ? dicePts(s) : scatterPts(s, 100, 100, 9);
+    pts.forEach(([x, y]) => { out += star(cx + (x - 50) * 0.85, 50 + (y - 50) * 0.85, 11, C.pink); });
+    if (labels) out += T(cx, 124, s * (i + 1), 22);
+  }
+  return `<svg viewBox="0 0 ${g * 100} ${labels ? 134 : 100}" aria-hidden="true">${out}</svg>`;
+}
+function arraySVG(r, c, labels = false, split = null) {
+  let s = ''; const sp = 24;
+  for (let i = 0; i < r; i++) {
+    for (let j = 0; j < c; j++) s += star(16 + j * sp, 16 + i * sp, 10, split != null ? (i < split ? C.cyan : C.orange) : (i % 2 ? C.purple : C.cyan));
+    if (labels) s += `<text x="${18 + c * sp}" y="${21 + i * sp}" font-size="14" font-weight="800" fill="${INK}" font-family="Lexend">${c * (i + 1)}</text>`;
+  }
+  if (split != null) s += `<line x1="2" x2="${c * sp + 6}" y1="${4 + split * sp}" y2="${4 + split * sp}" stroke="${C.gold}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+  return `<svg viewBox="0 0 ${c * sp + 8 + (labels ? 38 : 0)} ${r * sp + 8}" aria-hidden="true">${s}</svg>`;
+}
+function seqHTML(seq, miss, step, showSteps = false, reveal = false) {
+  return `<div class="seq">${seq.map((v, i) => (i ? `<span class="hop">${showSteps ? '+' + step : '→'}</span>` : '') + `<div class="bub ${i === miss ? 'miss' : ''}">${i === miss && !reveal ? '?' : v}</div>`).join('')}</div>`;
+}
+
+/* logs sliced into equal parts (fractions) and the 100-grid (decimals, percent) */
+function barSVG(d, n, { color = C.orange, n2 = 0, color2 = C.cyan, label = null, w = 300 } = {}) {
+  const h = 44, pw = w / d; let s = `<rect x="2" y="2" width="${w}" height="${h}" rx="10" fill="#4a2d18" stroke="#05060d" stroke-width="2"/>`;
+  for (let i = 0; i < d; i++) {
+    const fill = i < n ? color : i < n + n2 ? color2 : null;
+    if (fill) s += `<rect x="${2 + i * pw + 2}" y="6" width="${pw - 4}" height="${h - 8}" rx="6" fill="${fill}"/>`;
+    if (i) s += `<line x1="${2 + i * pw}" y1="2" x2="${2 + i * pw}" y2="${h + 2}" stroke="#f1f3ff" stroke-width="2.5"/>`;
+  }
+  if (label) s += T(w + 30, 32, label, 22);
+  return `<svg viewBox="0 0 ${w + (label ? 62 : 4)} ${h + 4}" style="height:auto;width:min(100%,${w + 70}px)" aria-hidden="true">${s}</svg>`;
+}
+function gridSVG(n, color = C.cyan) {
+  let s = `<rect x="0" y="0" width="102" height="102" fill="${CELL}"/>`;
+  for (let i = 0; i < 100; i++) {
+    const c = Math.floor(i / 10), r = i % 10;
+    s += `<rect x="${1 + c * 10}" y="${1 + r * 10}" width="10" height="10" fill="${i < n ? color : 'none'}" stroke="${LINE}" stroke-width=".5"/>`;
+  }
+  for (let c = 1; c < 10; c++) s += `<line x1="${1 + c * 10}" y1="1" x2="${1 + c * 10}" y2="101" stroke="${LINE}" stroke-width="1.3"/>`;
+  return `<svg viewBox="0 0 102 102" aria-hidden="true">${s}</svg>`;
+}
+function placeChart(digits, names, hl = -1) {
+  return `<table class="chart"><tr>${names.map(n => `<th>${n}</th>`).join('')}</tr><tr>${digits.map((d, i) => `<td class="${i === hl ? 'hl' : ''}">${d}</td>`).join('')}</tr></table>`;
+}
+const PLACE = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'];
+const chartFor = (n, hlPos = -1) => { const ds = String(n).split(''); const names = ds.map((_, i) => PLACE[ds.length - 1 - i]); return placeChart(ds, names, hlPos < 0 ? -1 : ds.length - 1 - hlPos); };
+
+/* static lava line with marks/jump arrow */
+function markLine({ min, max, every = 1, labelEvery = 5, marks = [], jump = null, fmt = fInt }) {
+  const X = v => 40 + (v - min) / (max - min) * 920;
+  let s = `<defs><linearGradient id="lv" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#ff5a36"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>`;
+  s += `<line x1="40" y1="90" x2="960" y2="90" stroke="url(#lv)" stroke-width="8" stroke-linecap="round"/>`;
+  for (let v = min; v <= max + 1e-9; v += every) {
+    const big = Math.abs(Math.round(v / labelEvery) * labelEvery - v) < 1e-9;
+    s += `<line x1="${X(v)}" y1="${90 - (big ? 16 : 9)}" x2="${X(v)}" y2="${90 + (big ? 16 : 9)}" stroke="${INK}" stroke-width="${big ? 4 : 2}"/>`;
+    if (big) s += T(X(v), 136, fmt(Math.round(v * 100) / 100), 28);
+  }
+  if (jump) { const a = X(jump[0]), b = X(jump[1]), mid = (a + b) / 2; s += `<path d="M${a} 70 Q${mid} ${10} ${b} 70" fill="none" stroke="${C.cyan}" stroke-width="5"/><path d="M${b} 72 l${b > a ? -14 : 14} -10 l${b > a ? 2 : -2} 14z" fill="${C.cyan}"/>`; }
+  marks.forEach(m => { s += `<circle cx="${X(m.v)}" cy="90" r="12" fill="${m.color || C.gold}" stroke="#05060d" stroke-width="3"/>` + (m.label != null ? T(X(m.v), jump ? 62 : 62, m.label, 26, m.color || C.gold, 900) : ''); });
+  return `<svg viewBox="0 0 1000 150" style="width:100%;height:auto" aria-hidden="true">${s}</svg>`;
+}
+
+/* interactive lava line (drop the ninja) */
+function lineSVG(q) {
+  const { min, max, ticks, labels, fmt = fInt, hintTicks = [] } = q;
+  const X = v => 60 + (v - min) / (max - min) * 880;
+  let s = `<defs><linearGradient id="lv2" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="940" y2="0"><stop offset="0" stop-color="#ff5a36"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>`;
+  s += `<rect id="hit" x="0" y="0" width="1000" height="175" fill="transparent"/>`;
+  s += `<line x1="60" y1="112" x2="940" y2="112" stroke="url(#lv2)" stroke-width="9" stroke-linecap="round"/>`;
+  ticks.forEach(t => { const big = labels.includes(t), d = big ? 20 : 12; s += `<line x1="${X(t)}" y1="${112 - d}" x2="${X(t)}" y2="${112 + d}" stroke="${INK}" stroke-width="${big ? 5 : 3}" stroke-linecap="round"/>`; });
+  labels.forEach(t => { s += T(X(t), 164, fmt(t), 32); });
+  s += `<g id="mid" style="display:none">${hintTicks.map(h => `<line x1="${X(h.v)}" y1="90" x2="${X(h.v)}" y2="134" stroke="${C.cyan}" stroke-width="4" stroke-linecap="round"/>` + (h.t ? T(X(h.v), 164, h.t, 26, C.cyan) : '')).join('')}</g>`;
+  s += `<g id="flag" style="display:none"><line x1="0" y1="42" x2="0" y2="112" stroke="${C.green}" stroke-width="5"/><path d="M0 42 L36 52 L0 62Z" fill="${C.green}"/><text id="flagT" x="0" y="34" text-anchor="middle" font-size="30" font-weight="900" fill="${C.green}" font-family="Lexend"></text></g>`;
+  s += `<g id="rocket" style="display:none"><text x="0" y="66" text-anchor="middle" font-size="52">🥷</text><path d="M-12 78 L12 78 L0 102Z" fill="${C.cyan}"/></g>`;
+  return `<svg class="nline" viewBox="0 0 1000 175">${s}</svg>`;
+}
+
+const fig = (svg, cap) => `<figure class="fig">${svg}<figcaption>${cap}</figcaption></figure>`;
+const eq = s => `<div class="eq">${s}</div>`;
+const Q = '<span class="q">?</span>';
+
+/* answer choices: numbers near the answer (shown smallest → largest), optional formatter */
+function numChoices(ans, count, min, max, extras = [], fmt = String) {
+  const set = [ans];
+  const add = c => { if (set.length < count && Number.isInteger(c) && c >= min && c <= max && !set.includes(c)) set.push(c); };
+  shuffle(extras).forEach(add);
+  shuffle([1, -1, 2, -2, 3, -3]).sort((a, b) => Math.abs(a) - Math.abs(b)).forEach(d => add(ans + d));
+  for (let d = 4; set.length < count && d < 200; d++) { add(ans + d); add(ans - d); }
+  return set.map(v => ({ value: v, label: fmt(v) }));
+}
+/* fraction choices: [[n,d],...] first is correct; de-duplicated by value */
+function fracChoices(list, count = 4) {
+  const out = [], seen = new Set();
+  for (const [n, d] of list) {
+    if (out.length >= count || d <= 0 || n < 0) continue;
+    const key = `${n}/${d}`; if (seen.has(key)) continue;
+    seen.add(key); out.push({ value: key, label: frac(n, d), num: n / d + out.length * 1e-9 });
+  }
+  return out;
+}
+function strChoices(list, nums) { const out = []; list.forEach((v, i) => { if (!out.some(o => o.value === v)) out.push({ value: v, label: v, num: nums[i] }); }); return out; }
+
+/* ---------------------------------------------------------------- the eight dojos */
+/* levels: [name, grade] — grade 0 = K. Top levels reach 6th-grade standards. */
+const SKILLS = [
+  {
+    id: 'sight', name: 'Shadow Sight', emoji: '👁️', color: '#c92a2a',
+    intro: 'Throwing stars flash up for a moment. How many did you see?',
+    levels: [['See up to 3', 0], ['Flash: up to 5', 0], ['Flash: scattered', 1], ['Flash: ten-trays', 1], ['Flash: two groups', 1], ['Flash: up to 20', 2], ['Estimate big piles', 3]],
+    gen(L) {
+      let n, vis, lab, flash = 3000, hintT = 'Count them in small groups.', expT = '', choices;
+      if (L <= 1) { n = L === 0 ? rnd(1, 3) : rnd(1, 5); flash = L === 0 ? 0 : 3000; vis = dice(n, C.red); lab = dice(n, C.red, true); choices = numChoices(n, 3, 1, 6); }
+      else if (L === 2) { n = rnd(3, 7); const p = scatterPts(n); vis = dotsSVG(p, { w: 120, r: 11, color: C.cyan }); lab = dotsSVG(p, { w: 120, r: 11, color: C.cyan, labels: true }); choices = numChoices(n, 4, 1, 10); hintT = 'Spot small groups, like 2 and 3.'; }
+      else if (L === 3) { n = rnd(5, 10); vis = frameSVG({ groups: [{ n, color: C.green }] }); lab = frameSVG({ groups: [{ n: 5, color: C.green }, { n: n - 5, color: C.orange }] }); hintT = 'The top row is always 5. How many more?'; expT = `5 on top and ${n - 5} more.`; choices = numChoices(n, 4, 1, 10); }
+      else if (L === 4) {
+        const a = rnd(2, 5), b = rnd(1, 5); n = a + b;
+        vis = `<div class="pair">${dice(a, C.purple)}${dice(b, C.orange)}</div>`;
+        lab = `<div class="pair">${fig(dice(a, C.purple), a)}<span class="plus">+</span>${fig(dice(b, C.orange), b)}</div>`;
+        hintT = 'See the first group, then count on.'; expT = `${a} and ${b} make ${n}.`; choices = numChoices(n, 4, 1, 10);
+      } else if (L === 5) {
+        n = rnd(11, 20); flash = 3500; vis = frameSVG({ cells: 20, groups: [{ n, color: C.red }] });
+        lab = frameSVG({ cells: 20, groups: [{ n: 10, color: C.red }, { n: n - 10, color: C.orange }] });
+        hintT = 'A full tray is 10. How many in the second tray?'; expT = `10 and ${n - 10} more.`; choices = numChoices(n, 4, 1, 20);
+      } else {
+        const p = scatterPts(rnd(22, 88), 240, 130, 6); n = p.length;
+        const ans = Math.round(n / 10) * 10, opts = [ans];
+        for (const c of shuffle([ans - 40, ans - 30, ans - 20, ans + 20, ans + 30, ans + 40])) if (opts.length < 3 && c >= 10 && c <= 100 && opts.every(o => Math.abs(o - c) >= 20)) opts.push(c);
+        return {
+          prompt: 'About how many stars? Pick the closest!', visual: dotsSVG(p, { w: 240, h: 130, r: 6, color: C.cyan }), flash: 4000, type: 'choice',
+          choices: opts.map(v => ({ value: v, label: '~' + v })), answer: ans,
+          hint: () => `<p>Picture a group of 10 stars. How many of those groups could you make?</p>`,
+          explain: () => rowsSVG(n) + `<p>There were <b>${n}</b> — about <b>${ans}</b>.</p>`,
+        };
+      }
+      return {
+        prompt: flash ? 'Quick sight! How many stars?' : 'How many throwing stars?', visual: vis, flash, type: 'choice', choices, answer: n,
+        hint: () => (L >= 3 ? lab : vis) + `<p>${hintT}</p>`,
+        explain: () => lab + `<p>${expT} That’s <b>${n}</b>!</p>`,
+      };
+    },
+  },
+  {
+    id: 'forge', name: 'The Forge', emoji: '⚒️', color: '#e8590c',
+    intro: 'Hands-on! Tap the gear to move it. Build exactly what the forge needs.',
+    levels: [['Load 1–5', 0], ['Load 5–10', 0], ['Make a total with two kinds', 1], ['Teen numbers: 10 and more', 1], ['Forge gold: bars & coins', 2], ['Share fairly', 3], ['Share with leftovers', 4], ['Fraction of a pile', 5], ['Ratios: for every…', 6]],
+    gen(L) {
+      const [e1, e2] = shuffle(['🗡️', '💎', '🪙', '🧨', '🏮', '🪨', '🔥', '🎯', '🔪']);
+      if (L <= 1) {
+        const n = L === 0 ? rnd(1, 5) : rnd(5, 10);
+        return {
+          prompt: `Load ${n} ${e1} into the tray!`, type: 'objects', mode: 'fill', cells: 10, target: n, emoji: e1, pileN: L === 0 ? 8 : 13, answer: n,
+          hint: () => frameSVG({ groups: [{ n, color: C.orange }] }) + `<p>${n >= 5 ? `Fill the top row (that’s 5), then ${n - 5} more.` : 'Say a number for each one you move.'}</p>`,
+          explain: () => frameSVG({ groups: [{ n, color: C.orange }], labels: true }) + `<p>${n > 5 ? `5 and ${n - 5} make <b>${n}</b>.` : `That’s <b>${n}</b>.`}</p>`,
+        };
+      }
+      if (L === 2) {
+        const w = rnd(5, 10), p = rnd(1, w - 1);
+        return {
+          prompt: `Here are ${p} ${e1}. Add ${e2} until there are ${w} in all!`, type: 'objects', mode: 'fill', cells: 10, target: w, fixed: p, fixedEmoji: e1, emoji: e2, pileN: 11, answer: w,
+          hint: () => frameSVG({ groups: [{ n: p, color: C.red }], limit: w }) + `<p>Only ${w} boxes count. Fill the empty ones.</p>`,
+          explain: () => frameSVG({ groups: [{ n: p, color: C.red }, { n: w - p, color: C.cyan }] }) + `<p>${p} ${e1} and <b>${w - p}</b> ${e2} make ${w}.</p>`,
+        };
+      }
+      if (L === 3) {
+        const n = rnd(11, 19);
+        return {
+          prompt: `Load ${n} ${e1} into the trays!`, type: 'objects', mode: 'fill', cells: 20, target: n, emoji: e1, pileN: 22, answer: n,
+          hint: () => `<p>${n} is <b>10</b> and <b>${n - 10}</b> more. Fill the first tray all the way!</p>`,
+          explain: () => frameSVG({ cells: 20, groups: [{ n: 10, color: C.orange }, { n: n - 10, color: C.cyan }] }) + `<p>One full ten and ${n - 10} more make <b>${n}</b>.</p>`,
+        };
+      }
+      if (L === 4) {
+        const n = rnd(12, 99);
+        return {
+          prompt: `Forge ${n} gold!`, sub: 'Gold bars are worth 10. Coins are worth 1.', type: 'build', answer: n,
+          hint: () => `<p>${n} is <b>${Math.floor(n / 10)}</b> bars and <b>${n % 10}</b> coins.</p>`,
+          explain: () => blocksSVG(n, { labels: true }) + `<p>${n} = ${Math.floor(n / 10)} tens and ${n % 10} ones.</p>`,
+        };
+      }
+      if (L <= 6) {
+        const k = L === 5 ? rnd(2, 4) : rnd(3, 4), each = rnd(2, k === 4 ? 4 : 5), r = L === 5 ? 0 : rnd(1, k - 1), total = k * each + r, food = pick(['🍙', '🍣', '🥟', '🍡']);
+        return {
+          prompt: `Share ${total} ${food} fairly with ${k} ninjas!`, sub: r ? 'Everyone gets the same. Leftovers stay in the pile.' : 'Everyone must get the same.',
+          type: 'objects', mode: 'share', plates: k, total, emoji: food, answer: each,
+          hint: () => `<p>Go round the ninjas: one each, then again, until you can’t give everyone one more.</p>`,
+          explain: () => groupsSVG(k, each, true) + `<p>${total} shared by ${k} is <b>${each}</b> each${r ? ` with <b>${r}</b> left over` : ''}.</p>`,
+        };
+      }
+      if (L === 7) {
+        const d = rnd(2, 4), m = rnd(2, 4), total = d * m, n = rnd(1, d - 1), target = n * m;
+        return {
+          prompt: `Load ${frac(n, d)} of the ${total} ${e1} into the tray!`, speak: `Load ${fracWord(n, d)} of the ${total} into the tray`, sub: `There are ${total} in the pile.`,
+          type: 'objects', mode: 'fill', cells: total > 10 ? 20 : 10, target, emoji: e1, pileN: total, answer: target,
+          hint: () => groupsSVG(d, m, false, n) + `<p>Split the ${total} into ${d} equal groups. Take ${n} of the groups.</p>`,
+          explain: () => groupsSVG(d, m, true, n) + `<p>${frac(1, d)} of ${total} is ${m}, so ${frac(n, d)} is <b>${target}</b>.</p>`,
+        };
+      }
+      let a, b; do { a = rnd(1, 3); b = rnd(2, 4); } while (a === b);
+      const k = rnd(2, Math.max(2, Math.floor(20 / (a + b))));
+      return {
+        prompt: `For every ${a} ${e1}, the forge needs ${b} ${e2}.`, sub: `Here are ${a * k} ${e1}. Add the right number of ${e2}!`,
+        type: 'objects', mode: 'fill', cells: 20, fixed: a * k, fixedEmoji: e1, emoji: e2, target: a * k + b * k, pileN: b * k + 4, answer: b * k,
+        hint: () => `<div class="pattern">${Array(k).fill(`${e1.repeat(a)} → ${e2.repeat(b)}`).join('<br>')}</div><p>Make a group for each set of ${a} ${e1}.</p>`,
+        explain: () => `<table class="ratio"><tr><td>${e1}</td>${[1, 2, 3].map(i => `<td>${a * i}</td>`).join('')}</tr><tr><td>${e2}</td>${[1, 2, 3].map(i => `<td>${b * i}</td>`).join('')}</tr></table><p>${a * k} ${e1} need <b>${b * k}</b> ${e2}.</p>`,
+      };
+    },
+  },
+  {
+    id: 'duel', name: 'Duel Arena', emoji: '⚔️', color: '#1971c2',
+    intro: 'Two fighters enter. Pick the one that is worth MORE (or less)!',
+    levels: [['Piles: easy', 0], ['Piles: close', 1], ['Numbers to 20', 1], ['Two-digit tricksters', 2], ['Three-digit numbers', 3], ['Huge numbers', 4], ['Fractions', 4], ['Decimals', 5], ['Negative numbers', 6]],
+    gen(L) {
+      if (L <= 1) {
+        let a, b;
+        if (L === 0) { a = rnd(1, 4); b = Math.min(12, a * 2 + rnd(1, 3)); } else { a = rnd(4, 9); b = a + rnd(1, Math.max(1, Math.round(a * 0.35))); }
+        const mk = n => dotsSVG(scatterPts(n, 120, 100, 9), { w: 120, h: 100, r: 9, color: C.cyan });
+        return {
+          prompt: 'Which pile has MORE stars?', visual: '', type: 'choice', wide: true, keepOrder: true,
+          choices: shuffle([{ value: a, label: mk(a) }, { value: b, label: mk(b) }]), answer: b,
+          hint: () => `<p>Count each side, or look for the bigger crowd.</p>`,
+          explain: () => `<div class="pair">${fig(frameFor(a), a)}${fig(frameFor(b), b)}</div><p><b>${b}</b> is more than ${a}.</p>`,
+        };
+      }
+      const less = Math.random() < 0.3, word = less ? 'LESS' : 'MORE';
+      let a, b, fmt = String, pic, tip = '', sayA, sayB;
+      if (L === 2) { a = rnd(1, 20); do b = rnd(1, 20); while (b === a); pic = n => frameFor(n); }
+      else if (L === 3) {
+        if (Math.random() < 0.5) { let d1, d2; do { d1 = rnd(1, 9); d2 = rnd(1, 9); } while (d1 === d2); a = d1 * 10 + d2; b = d2 * 10 + d1; }
+        else { const t = rnd(1, 9); a = t * 10 + rnd(0, 9); do b = t * 10 + rnd(0, 9); while (b === a); }
+        pic = n => blocksSVG(n); tip = 'Check the tens (bars) first!';
+      } else if (L === 4) {
+        a = rnd(100, 999); const ds = String(a).split('');
+        if (Math.random() < 0.5 && ds[1] !== ds[2]) b = Number(ds[0] + ds[2] + ds[1]); else { do b = Math.floor(a / 100) * 100 + rnd(0, 99); while (b === a); }
+        pic = n => blocksSVG(n); tip = 'Compare hundreds first, then tens.';
+      } else if (L === 5) {
+        a = rnd(10000, 99999); const ds = String(a).split(''), i = rnd(0, 3);
+        if (ds[i] !== ds[i + 1]) { [ds[i], ds[i + 1]] = [ds[i + 1], ds[i]]; b = Number(ds.join('')); } else b = a + (Math.random() < 0.5 ? 1000 : -1000);
+        if (b < 10000 || b > 99999 || b === a) b = a > 50000 ? a - 100 : a + 100;
+        fmt = fBig; pic = n => chartFor(n); tip = 'Line up the places. Find the first place where they are different.';
+      } else if (L === 6) {
+        let n1, d1, n2, d2;
+        if (Math.random() < 0.5) { [d1, d2] = shuffle([2, 3, 4, 5, 6, 8]).slice(0, 2); n1 = n2 = 1; tip = 'Fewer slices means BIGGER pieces!'; }
+        else { d1 = d2 = rnd(3, 8); n1 = rnd(1, d1 - 1); do n2 = rnd(1, d1 - 1); while (n2 === n1); tip = 'Same size pieces — who has more of them?'; }
+        const v1 = n1 / d1, v2 = n2 / d2, ans = less ? (v1 < v2 ? 1 : 2) : (v1 > v2 ? 1 : 2);
+        const bars = `<div class="stack">${barSVG(d1, n1, { label: `${n1}/${d1}` })}${barSVG(d2, n2, { color: C.cyan, label: `${n2}/${d2}` })}</div>`;
+        return {
+          prompt: `Which slice of the log is ${word}?`, visual: '', type: 'choice', wide: true, keepOrder: true,
+          choices: shuffle([{ value: 1, label: frac(n1, d1) }, { value: 2, label: frac(n2, d2) }]), answer: ans,
+          hint: () => bars + `<p>${tip}</p>`,
+          explain: () => bars + `<p>${frac(...(ans === 1 ? [n1, d1] : [n2, d2]))} is ${less ? 'less' : 'more'}.</p>`,
+        };
+      } else if (L === 7) {
+        a = rnd(1, 9) * 10; do b = clamp((a / 10 - rnd(0, 1)) * 10 + rnd(1, 9), 1, 99); while (b === a || b % 10 === 0);
+        fmt = fDec; pic = n => gridSVG(n); tip = 'Think of a 100-square grid. Which one fills more squares?';
+      } else {
+        a = rnd(-10, 10); do b = rnd(-10, 10); while (b === a); if (a >= 0 && b >= 0) a = -a || -rnd(1, 9);
+        if (a === b) b = a + 3;
+        fmt = fInt; tip = 'On the lava line, the one further RIGHT is bigger.';
+        const ln = markLine({ min: -10, max: 10, marks: [{ v: a, label: fInt(a), color: C.gold }, { v: b, label: fInt(b), color: C.cyan }] });
+        const ans = less ? Math.min(a, b) : Math.max(a, b);
+        return {
+          prompt: `Which number is ${word}?`, speak: `Which is ${word.toLowerCase()}, ${sayInt(a)} or ${sayInt(b)}?`, visual: '', type: 'choice', keepOrder: true, wide: true,
+          choices: shuffle([a, b]).map(v => ({ value: v, label: fInt(v) })), answer: ans,
+          hint: () => ln + `<p>${tip}</p>`, explain: () => ln + `<p><b>${fInt(ans)}</b> is ${less ? 'less' : 'more'} — it’s further ${less ? 'left' : 'right'}.</p>`,
+        };
+      }
+      const ans = less ? Math.min(a, b) : Math.max(a, b), other = less ? Math.max(a, b) : Math.min(a, b);
+      const pics = L === 5 ? `<div class="stack">${pic(a)}${pic(b)}</div>` : `<div class="pair">${fig(pic(a), fmt(a))}${fig(pic(b), fmt(b))}</div>`;
+      return {
+        prompt: `Which number is ${word}?`, visual: '', type: 'choice', keepOrder: true, wide: true,
+        choices: shuffle([a, b]).map(v => ({ value: v, label: fmt(v) })), answer: ans,
+        hint: () => pics + (tip ? `<p>${tip}</p>` : ''),
+        explain: () => pics + `<p><b>${fmt(ans)}</b> is ${less ? 'less' : 'more'} than ${fmt(other)}.</p>`,
+      };
+    },
+  },
+  {
+    id: 'lava', name: 'Lava Line', emoji: '🌋', color: '#e03131',
+    intro: 'Drag the ninja along the lava line. Drop them exactly where the number lives!',
+    levels: [['0–10, every mark', 0], ['0–10, few marks', 1], ['0–20', 1], ['0–100 with tens', 2], ['0–100 open', 2], ['0–1000', 3], ['Fractions 0–1', 4], ['Decimals 0–1', 5], ['Negatives −10 to 10', 6]],
+    gen(L) {
+      const R = (a, b, s) => { const o = []; for (let v = a; v <= b + 1e-9; v += s) o.push(Math.round(v * 100) / 100); return o; };
+      let cfg, t, show, say;
+      if (L <= 4) {
+        cfg = [
+          { max: 10, ticks: R(0, 10, 1), labels: [0, 5, 10], tol: 0.5 },
+          { max: 10, ticks: [0, 5, 10], labels: [0, 5, 10], tol: 1 },
+          { max: 20, ticks: [0, 10, 20], labels: [0, 10, 20], tol: 2 },
+          { max: 100, ticks: R(0, 100, 10), labels: [0, 50, 100], tol: 7 },
+          { max: 100, ticks: [0, 100], labels: [0, 100], tol: 8 },
+        ][L];
+        cfg.min = 0; t = rnd(1, cfg.max - 1); cfg.hintTicks = [{ v: cfg.max / 2, t: String(cfg.max / 2) }]; show = String(t);
+      } else if (L === 5) { cfg = { min: 0, max: 1000, ticks: R(0, 1000, 100), labels: [0, 500, 1000], tol: 60, step: 10, fmt: fBig, hintTicks: [{ v: 500, t: '' }] }; t = rnd(1, 99) * 10; show = fBig(t); }
+      else if (L === 6) {
+        const d = pick([2, 3, 4, 5, 8]), n = rnd(1, d - 1);
+        cfg = { min: 0, max: 1, ticks: [0, 1], labels: [0, 1], tol: 0.07, step: 0.01, fmt: v => String(v), flagFmt: () => `${n}/${d}`, hintTicks: R(1, d - 1, 1).map(k => ({ v: k / d, t: `${k}/${d}` })) };
+        t = n / d; show = frac(n, d); say = fracWord(n, d);
+      } else if (L === 7) {
+        const h = rnd(5, 95);
+        cfg = { min: 0, max: 1, ticks: [0, 1], labels: [0, 1], tol: 0.06, step: 0.01, fmt: v => String(v), flagFmt: () => fDec(h), hintTicks: R(0.1, 0.9, 0.1).map(v => ({ v, t: Math.abs(v - 0.5) < 1e-9 ? '0.5' : '' })) };
+        t = h / 100; show = fDec(h);
+      } else {
+        cfg = { min: -10, max: 10, ticks: R(-10, 10, 1), labels: [-10, -5, 0, 5, 10], tol: 0.5, hintTicks: [{ v: 0, t: '' }] };
+        do t = rnd(-9, 9); while (t === 0 || t === 5 || t === -5); show = fInt(t); say = sayInt(t);
+      }
+      const half = (cfg.min + cfg.max) / 2;
+      return {
+        prompt: `Drop the ninja on ${show}!`, speak: `Drop the ninja on ${say || show}`, type: 'line', step: 1, fmt: fInt, ...cfg, answer: t,
+        hint: () => L === 6 ? `<p>Imagine slicing the line into ${cfg.hintTicks.length + 1} equal pieces. I drew the cuts!</p>`
+          : L === 7 ? `<p>Each blue mark is one tenth (0.1). The middle is 0.5.</p>`
+          : L === 8 ? `<p>Zero is in the middle. Negative numbers live to the LEFT of zero.</p>`
+          : `<p>${fBig(half)} is right in the middle. Is ${show} before or after it?</p>`,
+        explain: () => `<p><b>${show}</b> lives where the green flag is${L <= 5 && t !== half ? ` — ${t < half ? 'before' : 'after'} the middle (${fBig(half)})` : ''}.</p>`,
+      };
+    },
+  },
+  {
+    id: 'combo', name: 'Combo Moves', emoji: '🥋', color: '#7048e8',
+    intro: 'Combine and break apart! Adding and subtracting, from small moves to big ones.',
+    levels: [['Add to 5', 0], ['Make 10', 1], ['Add to 10', 1], ['Take away within 10', 1], ['Cross 10', 1], ['Two-digit ± tens/ones', 2], ['Two-digit with trading', 3], ['Three-digit', 4], ['Money decimals', 5], ['Negative numbers (stretch)', 7]],
+    gen(L) {
+      if (L === 0) {
+        const a = rnd(1, 4), b = rnd(1, 5 - a), n = a + b;
+        return { prompt: `${a} + ${b} = ?`, speak: `${a} plus ${b}`, visual: `<div class="pair">${dice(a, C.red)}<span class="plus">+</span>${dice(b, C.cyan)}</div>`, type: 'choice', choices: numChoices(n, 3, 0, 10), answer: n,
+          hint: () => `<p>Start at ${a}, then count on ${b} more.</p>`,
+          explain: () => frameSVG({ cells: 5, groups: [{ n: a, color: C.red }, { n: b, color: C.cyan }], labels: true }) + `<p>${a} + ${b} = <b>${n}</b></p>` };
+      }
+      if (L === 1) {
+        const k = rnd(1, 9), ans = 10 - k;
+        return { prompt: 'How many more to fill the tray?', speak: `${k} plus what makes 10?`, visual: frameSVG({ groups: [{ n: k, color: C.green }] }) + eq(`${k} + ${Q} = 10`), type: 'choice', choices: numChoices(ans, 4, 0, 10), answer: ans,
+          hint: () => `<p>Count the empty spots!</p>`,
+          explain: () => frameSVG({ groups: [{ n: k, color: C.green }, { n: ans, color: C.orange }] }) + `<p>${k} + <b>${ans}</b> = 10</p>` };
+      }
+      if (L === 2) {
+        const a = rnd(1, 9), b = rnd(1, 10 - a), n = a + b;
+        return { prompt: `${a} + ${b} = ?`, speak: `${a} plus ${b}`, visual: frameSVG({ groups: [{ n: a, color: C.red }, { n: b, color: C.cyan }] }), type: 'choice', choices: numChoices(n, 4, 0, 10), answer: n,
+          hint: () => `<p>A full row is 5. Use it, then count what’s left.</p>`,
+          explain: () => frameSVG({ groups: [{ n: a, color: C.red }, { n: b, color: C.cyan }], labels: true }) + `<p>${a} + ${b} = <b>${n}</b></p>` };
+      }
+      if (L === 3) {
+        const a = rnd(3, 10), b = rnd(1, a - 1), n = a - b;
+        return { prompt: `${a} − ${b} = ?`, speak: `${a} take away ${b}`, visual: frameSVG({ groups: [{ n: a, color: C.green }], crossed: b }), type: 'choice', choices: numChoices(n, 4, 0, 10), answer: n,
+          hint: () => `<p>Count only the stars NOT crossed out.</p>`,
+          explain: () => frameSVG({ groups: [{ n, color: C.green }, { n: b, color: '#7a809e' }], crossed: b }) + `<p>${a} − ${b} = <b>${n}</b></p>` };
+      }
+      if (L === 4) {
+        if (Math.random() < 0.5) {
+          const a = rnd(6, 9), b = rnd(11 - a, 9), n = a + b, fill = 10 - a, pic = frameSVG({ cells: 20, groups: [{ n: a, color: C.red }, { n: b, color: C.cyan }] });
+          return { prompt: `${a} + ${b} = ?`, speak: `${a} plus ${b}`, visual: eq(`${a} + ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 20, [n - 10]), answer: n,
+            hint: () => pic + `<p>Make 10 first! ${a} needs ${fill} more to make 10.</p>`,
+            explain: () => pic + `<p>${a} + ${fill} = 10, then ${b - fill} more makes <b>${n}</b>.</p>` };
+        }
+        const a = rnd(11, 18), b = rnd(a - 9, 9), n = a - b, first = a - 10, pic = frameSVG({ cells: 20, groups: [{ n: a, color: C.green }], crossed: b });
+        return { prompt: `${a} − ${b} = ?`, speak: `${a} take away ${b}`, visual: eq(`${a} − ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 20, [n + 10]), answer: n,
+          hint: () => pic + `<p>Take ${first} away to get to 10 first.</p>`,
+          explain: () => pic + `<p>${a} − ${first} = 10, then ${b - first} more → <b>${n}</b>.</p>` };
+      }
+      if (L === 5) {
+        const kind = rnd(0, 3); let a, b, op = '+';
+        if (kind === 0) { a = rnd(11, 89); b = 10; } else if (kind === 1) { a = rnd(20, 99); b = 10; op = '−'; }
+        else if (kind === 2) { b = rnd(1, 8); a = 10 * rnd(1, 8) + rnd(0, 9 - b); } else { a = 10 * rnd(1, 5); b = 10 * rnd(1, 4); }
+        const n = op === '+' ? a + b : a - b;
+        return { prompt: `${a} ${op} ${b} = ?`, speak: `${a} ${op === '+' ? 'plus' : 'minus'} ${b}`, visual: eq(`${a} ${op} ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 200, [n + 10, n - 10, n + 1]), answer: n,
+          hint: () => `<div class="pair">${fig(blocksSVG(a, { labels: true }), a)}<span class="plus">${op}</span>${fig(blocksSVG(b, { labels: true }), b)}</div><p>${b % 10 === 0 ? 'Only the bars (tens) change!' : 'Only the coins (ones) change!'}</p>`,
+          explain: () => fig(blocksSVG(n, { labels: true }), n) + `<p>${a} ${op} ${b} = <b>${n}</b></p>` };
+      }
+      if (L === 6) {
+        if (Math.random() < 0.5) {
+          let a, b; do { a = rnd(15, 69); b = rnd(15, 29); } while (a % 10 + b % 10 < 10);
+          const n = a + b, ones = a % 10 + b % 10;
+          return { prompt: `${a} + ${b} = ?`, speak: `${a} plus ${b}`, visual: eq(`${a} + ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 200, [n - 10, n + 10, n + 1]), answer: n,
+            hint: () => `<div class="pair">${fig(blocksSVG(a), a)}<span class="plus">+</span>${fig(blocksSVG(b), b)}</div><p>Add the coins: ${a % 10} + ${b % 10} = ${ones}. That’s enough to trade 10 coins for a bar!</p>`,
+            explain: () => `<p>Tens: ${Math.floor(a / 10) * 10} + ${Math.floor(b / 10) * 10} = ${(Math.floor(a / 10) + Math.floor(b / 10)) * 10}. Ones: ${ones} = 10 + ${ones - 10}.</p>` + fig(blocksSVG(n, { labels: true }), n) + `<p>Total: <b>${n}</b></p>` };
+        }
+        let a, b; do { a = rnd(41, 95); b = rnd(12, 39); } while (a % 10 >= b % 10);
+        const n = a - b, wrong = (Math.floor(a / 10) - Math.floor(b / 10)) * 10 + Math.abs(a % 10 - b % 10);
+        return { prompt: `${a} − ${b} = ?`, speak: `${a} minus ${b}`, visual: eq(`${a} − ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 200, [wrong, n + 10, n - 1]), answer: n,
+          hint: () => fig(blocksSVG(a, { labels: true }), a) + `<p>You can’t take ${b % 10} coins from ${a % 10}. Break a bar into 10 coins first!</p>`,
+          explain: () => `<p>${a} − ${Math.floor(b / 10) * 10} = ${a - Math.floor(b / 10) * 10}, then − ${b % 10} = <b>${n}</b>.</p>` + fig(blocksSVG(n, { labels: true }), n) };
+      }
+      if (L === 7) {
+        let a, b, op, n;
+        if (Math.random() < 0.5) { a = rnd(150, 650); b = rnd(120, 999 - a); op = '+'; n = a + b; } else { a = rnd(300, 999); b = rnd(110, a - 50); op = '−'; n = a - b; }
+        const bh = Math.floor(b / 100) * 100, bt = Math.floor(b % 100 / 10) * 10, bo = b % 10, s1 = op === '+' ? a + bh : a - bh, s2 = op === '+' ? s1 + bt : s1 - bt;
+        return { prompt: `${a} ${op} ${b} = ?`, speak: `${a} ${op === '+' ? 'plus' : 'minus'} ${b}`, visual: eq(`${a} ${op} ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 0, 2000, [n + 10, n - 10, n + 100, n - 100]), answer: n,
+          hint: () => `<p>Break ${b} into ${bh} + ${bt} + ${bo}. Do one jump at a time.</p>` + blocksSVG(b, { labels: true }),
+          explain: () => `<p>${a} ${op} ${bh} = ${s1}<br>${s1} ${op} ${bt} = ${s2}<br>${s2} ${op} ${bo} = <b>${n}</b></p>` };
+      }
+      if (L === 8) {
+        let a = rnd(105, 899), b = rnd(105, 499), op = Math.random() < 0.5 ? '+' : '−'; if (op === '−' && b > a) [a, b] = [b, a];
+        const n = op === '+' ? a + b : a - b;
+        return { prompt: `${fMoney(a)} ${op} ${fMoney(b)} = ?`, speak: `${fMoney(a)} ${op === '+' ? 'plus' : 'minus'} ${fMoney(b)}`, visual: eq(`${fMoney(a)} ${op} ${fMoney(b)}`), type: 'choice', choices: numChoices(n, 4, 0, 5000, [n + 100, n - 100, n + 10, n - 10], fMoney), answer: n,
+          hint: () => `<p>Do the dollars, then the cents. 100 cents = $1.00.</p>`,
+          explain: () => `<p>Dollars: ${Math.floor(a / 100)} ${op} ${Math.floor(b / 100)}. Cents: ${a % 100} ${op} ${b % 100}. Trade 100 cents for $1 if needed.</p><p>Answer: <b>${fMoney(n)}</b></p>` };
+      }
+      let a, b; do { a = rnd(-9, 9); b = rnd(-9, 9); } while (!a || !b);
+      const op = Math.random() < 0.6 ? '+' : '−', n = op === '+' ? a + b : a - b, bs = b < 0 ? `(${fInt(b)})` : fInt(b), move = op === '+' ? b : -b;
+      return { prompt: `${fInt(a)} ${op} ${bs} = ?`, speak: `${sayInt(a)} ${op === '+' ? 'plus' : 'minus'} ${sayInt(b)}`, visual: eq(`${fInt(a)} ${op} ${bs} = ${Q}`), type: 'choice', choices: numChoices(n, 4, -20, 20, [-n, op === '+' ? a - b : a + b, n + 1], fInt), answer: n,
+        hint: () => markLine({ min: -20, max: 20, every: 1, labelEvery: 5, marks: [{ v: a, label: 'start', color: C.gold }] }) + `<p>Start at ${fInt(a)}. ${op === '−' ? `Subtracting ${b < 0 ? 'a negative is the same as adding — move RIGHT' : '— move LEFT'}` : `Adding ${b < 0 ? 'a negative — move LEFT' : '— move RIGHT'}`} ${Math.abs(b)}.</p>`,
+        explain: () => markLine({ min: -20, max: 20, every: 1, labelEvery: 5, marks: [{ v: a, color: C.gold }, { v: n, label: fInt(n), color: C.green }], jump: [a, n] }) + `<p>Move ${Math.abs(move)} to the ${move > 0 ? 'right' : 'left'}: <b>${fInt(n)}</b></p>` };
+    },
+  },
+  {
+    id: 'vault', name: 'Gold Vault', emoji: '💰', color: '#e67700',
+    intro: 'Coins are 1, gold bars are 10, gem crates are 100, chests are 1,000. Count the treasure!',
+    levels: [['Treasure up to 30', 1], ['Treasure up to 99', 1], ['10 more, 10 less', 1], ['Hundreds', 2], ['Rounding', 3], ['Big-number digit values', 4], ['Hundredths grid', 4], ['×10, ×100, ÷10', 5], ['Decimal digit values', 5], ['Decimals × and ÷ by 10, 100', 5]],
+    gen(L) {
+      if (L <= 1 || L === 3) {
+        let n, extras;
+        if (L === 0) n = rnd(11, 30); else if (L === 1) { do n = rnd(21, 99); while (n % 10 === 0 && Math.random() < 0.7); } else n = rnd(101, 499);
+        const d = String(n).split('');
+        extras = L === 3 ? [Number(d[0] + d[2] + d[1]), Number(d[1] + d[0] + d[2]), n + 10, n - 10, n + 100] : [Number(d[1] + d[0]), n + 10, n - 10, n + 1];
+        return { prompt: 'How much treasure is this?', visual: blocksSVG(n), type: 'choice', choices: numChoices(n, L === 0 ? 3 : 4, 1, 999, extras.filter(v => v >= 10)), answer: n,
+          hint: () => blocksSVG(n, { labels: true }) + `<p>Count the big pieces first: ${L === 3 ? '100, 200… then ' : ''}10, 20, 30… then the coins.</p>`,
+          explain: () => blocksSVG(n, { labels: true }) + `<p>That makes <b>${n}</b>.</p>` };
+      }
+      if (L === 2) {
+        const n = rnd(20, 89), more = Math.random() < 0.5, ans = more ? n + 10 : n - 10;
+        return { prompt: `What is 10 ${more ? 'more' : 'less'} than ${n}?`, visual: blocksSVG(n), type: 'choice', choices: numChoices(ans, 4, 0, 120, [more ? n + 1 : n - 1, more ? n - 10 : n + 10]), answer: ans,
+          hint: () => `<p>${more ? 'Add' : 'Take away'} one gold bar. Only the tens number changes!</p>`,
+          explain: () => `<div class="pair">${fig(blocksSVG(n, { hl: more ? null : 'lastTen' }), n)}<span class="plus">${more ? '+10' : '−10'}</span>${fig(blocksSVG(ans, { hl: more ? 'lastTen' : null }), ans)}</div><p>10 ${more ? 'more' : 'less'} than ${n} is <b>${ans}</b>.</p>` };
+      }
+      if (L === 4) {
+        const big = Math.random() < 0.5, unit = big ? 100 : 10; let n; do n = big ? rnd(101, 989) : rnd(11, 99); while (n % unit === 0);
+        const lo = Math.floor(n / unit) * unit, hi = lo + unit, ans = n - lo >= unit / 2 ? hi : lo;
+        const opts = [lo, hi, big ? Math.round(n / 10) * 10 : (ans === hi ? lo - 10 : hi + 10)].filter((v, i, a) => v >= 0 && a.indexOf(v) === i);
+        const ln = markLine({ min: lo, max: hi, every: unit / 10, labelEvery: unit / 2, marks: [{ v: n, label: n, color: C.gold }] });
+        return { prompt: `Round ${n} to the nearest ${big ? 'hundred' : 'ten'}.`, visual: '', type: 'choice', choices: opts.map(v => ({ value: v, label: String(v) })), answer: ans,
+          hint: () => ln + `<p>Is ${n} closer to ${lo} or to ${hi}? The middle is ${lo + unit / 2}.</p>`,
+          explain: () => ln + `<p>${n} is closer to <b>${ans}</b>${n - lo === unit / 2 ? ' (exactly halfway rounds up)' : ''}.</p>` };
+      }
+      if (L === 5) {
+        let n, p, d, ds; do { n = rnd(1000, 99999); ds = String(n).split(''); p = rnd(0, ds.length - 1); d = Number(ds[ds.length - 1 - p]); } while (d === 0 || ds.filter(x => Number(x) === d).length > 1);
+        const ans = d * 10 ** p, opts = shuffle([0, 1, 2, 3, 4].filter(k => k !== p)).slice(0, 3).map(k => d * 10 ** k);
+        return { prompt: `What is the ${d} worth in ${fBig(n)}?`, visual: eq(fBig(n)), type: 'choice', choices: [ans, ...opts].map(v => ({ value: v, label: fBig(v) })), answer: ans,
+          hint: () => chartFor(n) + `<p>Which place is the ${d} sitting in?</p>`,
+          explain: () => chartFor(n, p) + `<p>The ${d} is in the ${PLACE[p]} place, so it’s worth <b>${fBig(ans)}</b>.</p>` };
+      }
+      if (L === 6) {
+        let h; do h = rnd(11, 99); while (h % 10 === 0);
+        const rev = Number(String(h).split('').reverse().join(''));
+        return { prompt: 'What decimal is shaded?', sub: 'The whole grid is 1.', visual: gridSVG(h), type: 'choice', choices: numChoices(h, 4, 1, 99, [rev, h + 10, h - 10], fDec), answer: h,
+          hint: () => `<p>Each full column is 0.1 (one tenth). Each little square is 0.01 (one hundredth).</p>`,
+          explain: () => `<p>${Math.floor(h / 10)} full columns = ${Math.floor(h / 10) / 10}, plus ${h % 10} squares = ${(h % 10) / 100}.<br>Total: <b>${fDec(h)}</b></p>` };
+      }
+      if (L === 7) {
+        const kind = rnd(0, 2); let n, ans, op, m;
+        if (kind === 0) { n = rnd(3, 99); ans = n * 10; op = '×'; m = 10; } else if (kind === 1) { n = rnd(3, 99); ans = n * 100; op = '×'; m = 100; } else { ans = rnd(3, 99); n = ans * 10; op = '÷'; m = 10; }
+        return { prompt: `${fBig(n)} ${op} ${m} = ?`, speak: `${n} ${op === '×' ? 'times' : 'divided by'} ${m}`, visual: eq(`${fBig(n)} ${op} ${m} = ${Q}`), type: 'choice', choices: numChoices(ans, 4, 0, 100000, [ans * 10, n, ans % 10 === 0 ? ans / 10 : ans + 1], fBig), answer: ans,
+          hint: () => `<p>${op === '×' ? `× ${m}: every coin becomes a ${m === 10 ? 'bar' : 'crate'} — the digits slide ${m === 10 ? 'one place' : 'two places'} LEFT.` : '÷ 10: every bar becomes a coin — the digits slide one place RIGHT.'}</p>`,
+          explain: () => `<p>${fBig(n)} ${op} ${m} = <b>${fBig(ans)}</b></p>` + (ans < 1000 ? blocksSVG(Math.min(ans, 9999), { labels: true }) : '') };
+      }
+      if (L === 8) {
+        let X, ds; do { X = rnd(101, 999); ds = String(X).split(''); } while (new Set(ds).size < 3 || ds.includes('0'));
+        const p = rnd(0, 2), d = Number(ds[2 - p]), ans = d * 10 ** p, num = fDec(X);
+        const opts = [0, 1, 2, 3].filter(k => k !== p).map(k => d * 10 ** k);
+        return { prompt: `What is the ${d} worth in ${num}?`, visual: eq(num), type: 'choice', choices: [ans, ...opts].map(v => ({ value: v, label: fDec(v) })), answer: ans,
+          hint: () => placeChart([ds[0], '.', ds[1], ds[2]], ['ones', '', 'tenths', 'hundredths']) + `<p>Places after the dot are tenths, then hundredths.</p>`,
+          explain: () => placeChart([ds[0], '.', ds[1], ds[2]], ['ones', '', 'tenths', 'hundredths'], [3, 2, 0][p]) + `<p>The ${d} is in the ${['hundredths', 'tenths', 'ones'][p]} place: <b>${fDec(ans)}</b></p>` };
+      }
+      const kind = rnd(0, 3); let x, ans, op, m;
+      if (kind <= 1) { x = rnd(11, 99) * 10; m = kind ? 100 : 10; ans = x * m; op = '×'; } else { const n = rnd(2, 99); x = n * 100; m = kind === 2 ? 10 : 100; ans = x / m; op = '÷'; }
+      return { prompt: `${fDec(x)} ${op} ${m} = ?`, speak: `${fDec(x)} ${op === '×' ? 'times' : 'divided by'} ${m}`, visual: eq(`${fDec(x)} ${op} ${m} = ${Q}`), type: 'choice', choices: numChoices(ans, 4, 1, 10000000, [ans * 10, ans % 10 === 0 ? ans / 10 : ans * 100, ans * 100], fDec), answer: ans,
+        hint: () => `<p>${op === '×' ? 'Multiplying' : 'Dividing'} by ${m} slides every digit ${m === 10 ? 'one place' : 'two places'} ${op === '×' ? 'LEFT (bigger)' : 'RIGHT (smaller)'}.</p>`,
+        explain: () => `<p>${fDec(x)} ${op} ${m} = <b>${fDec(ans)}</b></p>` };
+    },
+  },
+  {
+    id: 'clan', name: 'Clan Battles', emoji: '🥷', color: '#0ca678',
+    intro: 'Ninja clans march in equal groups. Count them fast with times and divide!',
+    levels: [['Count by 10s & 5s', 1], ['Count by 2s, 5s, 3s', 2], ['Equal groups', 2], ['Arrays', 2], ['×2, ×5, ×10 facts', 3], ['All times facts', 3], ['Division facts', 3], ['Two-digit × one-digit', 4], ['Division with remainders', 4], ['Factors & multiples', 6]],
+    gen(L) {
+      if (L <= 1) {
+        const step = L === 0 ? pick([10, 5]) : pick([2, 5, 3]), start = step * rnd(0, 6);
+        const seq = [0, 1, 2, 3, 4].map(i => start + i * step), miss = rnd(1, 4), ans = seq[miss];
+        return { prompt: `Count by ${step}s. What’s missing?`, visual: seqHTML(seq, miss, step), type: 'choice', choices: numChoices(ans, 4, 0, 200, [ans + 1, ans - 1, ans + step]), answer: ans,
+          hint: () => seqHTML(seq, miss, step, true) + `<p>Each jump adds ${step}.</p>`,
+          explain: () => seqHTML(seq, miss, step, true, true) + `<p>${seq[miss - 1]} + ${step} = <b>${ans}</b></p>` };
+      }
+      if (L === 2) {
+        const g = rnd(2, 4), s = rnd(2, 5), n = g * s;
+        return { prompt: `${g} clans of ${s} ninjas. How many in all?`, visual: groupsSVG(g, s), type: 'choice', choices: numChoices(n, 4, 1, 40, [n + s, n - s, g + s]), answer: n,
+          hint: () => `<p>Count by ${s}s: ${s}, ${2 * s}…</p>`, explain: () => groupsSVG(g, s, true) + `<p>${g} groups of ${s} = <b>${n}</b></p>` };
+      }
+      if (L <= 5) {
+        let r, c;
+        if (L === 3) { r = rnd(2, 5); c = rnd(2, 6); } else if (L === 4) { r = pick([2, 5, 10]); c = rnd(2, 10); if (Math.random() < 0.5) [r, c] = [c, r]; } else { r = rnd(3, 9); c = rnd(3, 9); }
+        const n = r * c, split = r > 5 ? 5 : r > 2 ? 2 : null, showArr = r <= 10 && c <= 10;
+        return { prompt: `${r} × ${c} = ?`, speak: `${r} times ${c}`, visual: L === 3 ? arraySVG(r, c) : eq(`${r} × ${c} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 1, 100, [n + c, n - c, n + r, r + c]), answer: n,
+          hint: () => (showArr ? arraySVG(r, c, false, L === 5 ? split : null) : '') + (L === 5 && split ? `<p>Break it apart: ${r} × ${c} = ${split} × ${c} + ${r - split} × ${c}</p>` : `<p>${r} rows of ${c}. Count by ${c}s.</p>`),
+          explain: () => (showArr ? arraySVG(r, c, true) : '') + `<p>${L === 5 && split ? `${split} × ${c} = ${split * c}, ${r - split} × ${c} = ${(r - split) * c}. ` : ''}${r} × ${c} = <b>${n}</b></p>` };
+      }
+      if (L === 6) {
+        const b = rnd(2, 9), q = rnd(2, 9), n = b * q, pic = q <= 6 && b <= 5 ? groupsSVG(b, q) : arraySVG(b, q);
+        return { prompt: `${n} ÷ ${b} = ?`, speak: `${n} divided by ${b}`, visual: eq(`${n} ÷ ${b} = ${Q}`), type: 'choice', choices: numChoices(q, 4, 1, 20, [b, q + 1, q - 1]), answer: q,
+          hint: () => `<p>Share ${n} into ${b} equal groups. Or think: ${b} × ? = ${n}</p>`,
+          explain: () => pic + `<p>${b} groups of <b>${q}</b> make ${n}, so ${n} ÷ ${b} = <b>${q}</b>.</p>` };
+      }
+      if (L === 7) {
+        let a; do a = rnd(12, 49); while (a % 10 === 0);
+        const b = rnd(2, 6), t = Math.floor(a / 10) * 10, o = a % 10, n = a * b;
+        const area = full => `<table class="area"><tr><td>×</td><td>${t}</td><td>${o}</td></tr><tr><td>${b}</td><td>${full ? t * b : '?'}</td><td>${full ? o * b : '?'}</td></tr></table>`;
+        return { prompt: `${a} × ${b} = ?`, speak: `${a} times ${b}`, visual: eq(`${a} × ${b} = ${Q}`), type: 'choice', choices: numChoices(n, 4, 1, 400, [t * b + o, n + 10, n - 10, t * b]), answer: n,
+          hint: () => area(false) + `<p>Split ${a} into ${t} and ${o}. Multiply each part by ${b}.</p>`,
+          explain: () => area(true) + `<p>${t * b} + ${o * b} = <b>${n}</b></p>` };
+      }
+      if (L === 8) {
+        const b = rnd(3, 6), q = rnd(3, 9), r = rnd(1, b - 1), n = b * q + r, S = (x, y) => `${x} R${y}`;
+        const ch = strChoices([S(q, r), S(q + 1, r), S(q - 1, r + b), S(q, (r % (b - 1)) + 1 === r ? r + 1 : (r % (b - 1)) + 1)], [q + r / 10, q + 1 + r / 10, q - 1 + (r + b) / 10, q + 0.05]);
+        return { prompt: `${n} ÷ ${b} = ?`, speak: `${n} divided by ${b}`, sub: 'R means remainder (leftovers).', visual: eq(`${n} ÷ ${b} = ${Q}`), type: 'choice', choices: ch, answer: S(q, r),
+          hint: () => `<p>What’s the biggest ${b} × ? that fits in ${n}? ${b} × ${q} = ${b * q}…</p>`,
+          explain: () => groupsSVG(Math.min(b, 6), q) + `<p>${b} groups of ${q} = ${b * q}, with ${r} left over. <b>${S(q, r)}</b></p>` };
+      }
+      const facs = n => { const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i); return f; };
+      if (Math.random() < 0.5) {
+        const g = rnd(2, 6), [m1, m2] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6]]), a = g * m1, b = g * m2;
+        return { prompt: `Greatest common factor of ${a} and ${b}?`, sub: 'The biggest number that divides both evenly.', visual: '', type: 'choice', choices: numChoices(g, 4, 1, 60, [1, m1, m2, Math.min(a, b)]), answer: g,
+          hint: () => `<p class="facts">${a}: ${facs(a).join(', ')}</p><p class="facts">${b}: ${facs(b).join(', ')}</p><p>Which numbers are in BOTH lists?</p>`,
+          explain: () => `<p>Both lists share ${facs(a).filter(x => b % x === 0).join(', ')}. The greatest is <b>${g}</b>.</p>` };
+      }
+      const [a, b] = pick([[2, 3], [3, 4], [4, 6], [2, 5], [6, 8], [3, 5], [4, 10], [6, 9], [4, 5]]), m = lcm(a, b);
+      const mult = n => Array.from({ length: Math.ceil(m / n) + 1 }, (_, i) => n * (i + 1)).join(', ');
+      return { prompt: `Least common multiple of ${a} and ${b}?`, sub: 'The smallest number both count-bys land on.', visual: '', type: 'choice', choices: numChoices(m, 4, 1, 100, [a * b, Math.max(a, b), m + a, m + b]), answer: m,
+        hint: () => `<p class="facts">${a}: ${mult(a)}</p><p class="facts">${b}: ${mult(b)}</p><p>Find the first number in both lists.</p>`,
+        explain: () => `<p>Count by ${a}s and by ${b}s — the first number both hit is <b>${m}</b>.</p>` };
+    },
+  },
+  {
+    id: 'slice', name: 'Katana Slice', emoji: '🗡️', color: '#c2255c',
+    intro: 'Slice logs into equal pieces. Fractions, decimals, percents and ratios!',
+    levels: [['Name the slice', 2], ['Slices up to eighths', 3], ['Fraction of a pile', 3], ['Equal slices (equivalent)', 4], ['Add & subtract slices', 4], ['Fractions → decimals', 4], ['Fraction of a number', 5], ['Percent', 6], ['Ratios & rates', 6]],
+    gen(L) {
+      if (L <= 1) {
+        const d = L === 0 ? rnd(2, 4) : rnd(3, 8), n = rnd(1, d - 1);
+        const ch = fracChoices([[n, d], [d - n, d], [n, d + 1], [d, n], [n + 1, d]], 4).filter(c => !(c.num > 1.0001));
+        return { prompt: 'How much of the log is glowing?', visual: barSVG(d, n), type: 'choice', choices: ch, answer: `${n}/${d}`,
+          hint: () => `<p>How many equal pieces is the log cut into? That’s the bottom number. How many glow? That’s the top.</p>`,
+          explain: () => barSVG(d, n, { label: `${n}/${d}` }) + `<p>${n} of ${d} equal pieces = ${frac(n, d)}</p>` };
+      }
+      if (L === 2) {
+        const d = rnd(2, 4), m = rnd(2, 4), total = d * m;
+        return { prompt: `What is ${frac(1, d)} of ${total} stars?`, speak: `What is one ${fracWord(1, d).split(' ')[1]} of ${total}?`, visual: rowsSVG(total, Math.min(total, 6)), type: 'choice', choices: numChoices(m, 4, 1, 20, [d, total - m, m + 1]), answer: m,
+          hint: () => `<p>Split the ${total} stars into ${d} equal groups. How many in ONE group?</p>`,
+          explain: () => groupsSVG(d, m, false, 1) + `<p>${total} ÷ ${d} = <b>${m}</b></p>` };
+      }
+      if (L === 3) {
+        const [d, D] = pick([[2, 4], [2, 6], [2, 8], [3, 6], [4, 8], [5, 10], [3, 9]]), n = rnd(1, d - 1), k = D / d, ans = n * k;
+        const pic = `<div class="stack">${barSVG(d, n, { label: `${n}/${d}` })}${barSVG(D, ans, { color: C.cyan, label: `?/${D}` })}</div>`;
+        return { prompt: 'Find the matching slice!', speak: `${fracWord(n, d)} equals how many ${fracWord(2, D).split(' ')[1]}?`, visual: eq(`${frac(n, d)} = ${frac('?', D)}`), type: 'choice', choices: numChoices(ans, 4, 1, D, [n, ans + 1, n + k]), answer: ans,
+          hint: () => pic + `<p>The second log has ${k} times as many pieces.</p>`,
+          explain: () => pic.replace(`?/${D}`, `${ans}/${D}`) + `<p>${frac(n, d)} = ${frac(ans, D)} (top and bottom × ${k})</p>` };
+      }
+      if (L === 4) {
+        const d = rnd(4, 10), add = Math.random() < 0.6; let a, b;
+        if (add) { a = rnd(1, d - 2); b = rnd(1, d - 1 - a); } else { a = rnd(2, d - 1); b = rnd(1, a - 1); }
+        const n = add ? a + b : a - b, op = add ? '+' : '−';
+        return { prompt: add ? 'Add the slices!' : 'Subtract the slices!', speak: `${fracWord(a, d)} ${add ? 'plus' : 'minus'} ${fracWord(b, d)}`, visual: eq(`${frac(a, d)} ${op} ${frac(b, d)}`), type: 'choice',
+          choices: fracChoices([[n, d], [add ? a + b : a - b, add ? 2 * d : 0], [n + 1, d], [n - 1 || n + 2, d]], 4), answer: `${n}/${d}`,
+          hint: () => barSVG(d, add ? a : n, { n2: add ? b : a - n, color2: add ? C.cyan : '#5a607e' }) + `<p>The pieces are the same size, so the bottom number stays ${d}. Just ${add ? 'add' : 'subtract'} the tops!</p>`,
+          explain: () => barSVG(d, n, { label: `${n}/${d}` }) + `<p>${a} ${op} ${b} = ${n} pieces → ${frac(n, d)}</p>` };
+      }
+      if (L === 5) {
+        const kind = rnd(0, 2); let n, d, h;
+        if (kind === 0) { d = 10; n = rnd(1, 9); h = n * 10; } else if (kind === 1) { d = 100; n = rnd(11, 99); h = n; } else { [n, d, h] = pick([[1, 2, 50], [1, 4, 25], [3, 4, 75], [1, 5, 20], [2, 5, 40]]); }
+        const vis = d === 100 ? gridSVG(h) : barSVG(d, n);
+        return { prompt: 'Write it as a decimal!', speak: `${fracWord(n, d)} as a decimal`, visual: eq(frac(n, d)), type: 'choice', choices: numChoices(h, 4, 1, 999, [h % 10 === 0 ? h / 10 : n, h * 10, n === h ? n + 10 : n, h + 10].filter(v => v !== h), fDec), answer: h,
+          hint: () => vis + `<p>${d === 100 ? 'Hundredths go two places after the dot.' : d === 10 ? 'Tenths go one place after the dot.' : `Make it out of 100: ${frac(n, d)} = ${frac(h, 100)}`}</p>`,
+          explain: () => vis + `<p>${frac(n, d)} = ${d !== 100 && d !== 10 ? frac(h, 100) + ' = ' : ''}<b>${fDec(h)}</b></p>` };
+      }
+      if (L === 6) {
+        if (Math.random() < 0.6) {
+          const d = rnd(3, 5), m = rnd(2, 5), total = d * m, n = rnd(2, d - 1), ans = n * m;
+          return { prompt: `What is ${n}/${d} of ${total}?`, speak: `What is ${fracWord(n, d)} of ${total}?`, visual: eq(`${frac(n, d)} of ${total}`), type: 'choice', choices: numChoices(ans, 4, 1, 60, [m, total - ans, ans + m]), answer: ans,
+            hint: () => groupsSVG(d, m, false, n) + `<p>First find ${frac(1, d)}: ${total} ÷ ${d}. Then take ${n} of those.</p>`,
+            explain: () => groupsSVG(d, m, true, n) + `<p>${frac(1, d)} of ${total} = ${m}, so ${frac(n, d)} = ${n} × ${m} = <b>${ans}</b></p>` };
+        }
+        const [d1, d2] = pick([[2, 4], [2, 8], [4, 8], [3, 6], [2, 6]]), k = d2 / d1, a = rnd(1, d1 - 1); let b; do b = rnd(1, d2 - 1); while (a * k + b > d2);
+        const n = a * k + b;
+        return { prompt: 'Add the slices!', speak: `${fracWord(a, d1)} plus ${fracWord(b, d2)}`, visual: eq(`${frac(a, d1)} + ${frac(b, d2)}`), type: 'choice',
+          choices: fracChoices([[n, d2], [a + b, d1 + d2], [a + b, d2], [n + 1, d2]], 4), answer: `${n}/${d2}`,
+          hint: () => `<div class="stack">${barSVG(d1, a, { label: `${a}/${d1}` })}${barSVG(d2, b, { color: C.cyan, label: `${b}/${d2}` })}</div><p>Cut the first log into ${d2} pieces too: ${frac(a, d1)} = ${frac(a * k, d2)}.</p>`,
+          explain: () => barSVG(d2, a * k, { n2: b, label: `${n}/${d2}` }) + `<p>${frac(a * k, d2)} + ${frac(b, d2)} = <b>${frac(n, d2)}</b></p>` };
+      }
+      if (L === 7) {
+        if (Math.random() < 0.4) {
+          const p = rnd(5, 95);
+          return { prompt: 'What percent is shaded?', sub: 'Percent means “out of 100”.', visual: gridSVG(p, C.pink), type: 'choice', choices: numChoices(p, 4, 1, 99, [100 - p, p + 10, p - 10], v => v + '%'), answer: p,
+            hint: () => `<p>Count full columns (10 each), then single squares.</p>`, explain: () => `<p>${p} out of 100 squares = <b>${p}%</b></p>` };
+        }
+        const [p, base] = pick([[10, 10], [50, 2], [25, 4], [20, 5], [75, 4]]), y = base * rnd(2, p === 10 ? 9 : 12) * (p === 10 ? 10 : 1), ans = y * p / 100;
+        const tip = { 10: '10% means divide by 10.', 50: '50% is half.', 25: '25% is a quarter — divide by 4.', 20: '20% is one fifth — divide by 5.', 75: '75% is three quarters: find ¼, then × 3.' }[p];
+        return { prompt: `What is ${p}% of ${y}?`, visual: eq(`${p}% of ${y}`), type: 'choice', choices: numChoices(ans, 4, 1, 1000, [y - ans, ans * 2, y / 10]), answer: ans,
+          hint: () => `<p>${tip}</p>`, explain: () => `<p>${tip} ${p}% of ${y} = <b>${ans}</b></p>` };
+      }
+      if (Math.random() < 0.5) {
+        let a, b; do { a = rnd(1, 4); b = rnd(2, 6); } while (a === b || gcd(a, b) > 1);
+        const k = rnd(2, 5), e1 = '🗡️', e2 = '⭐', ans = b * k;
+        const table = full => `<table class="ratio"><tr><td>${e1}</td>${[1, 2, 3, k].filter((v, i, x) => x.indexOf(v) === i).map(i => `<td>${a * i}</td>`).join('')}</tr><tr><td>${e2}</td>${[1, 2, 3, k].filter((v, i, x) => x.indexOf(v) === i).map(i => `<td>${i === k && !full ? '?' : b * i}</td>`).join('')}</tr></table>`;
+        return { prompt: `${a} blades for every ${b} stars. ${a * k} blades → how many stars?`, visual: '', type: 'choice', choices: numChoices(ans, 4, 1, 60, [a * k + (b - a), b + k, ans + b]), answer: ans,
+          hint: () => table(false) + `<p>Each column is one more group. How many groups of ${a} make ${a * k}?</p>`,
+          explain: () => table(true) + `<p>${a * k} ÷ ${a} = ${k} groups. ${k} × ${b} = <b>${ans}</b> stars.</p>` };
+      }
+      const per = rnd(3, 9), n = rnd(3, 6), total = per * n;
+      return { prompt: `${total} stars in ${n} throws, same each time. How many per throw?`, visual: '', type: 'choice', choices: numChoices(per, 4, 1, 30, [n, per + 1, per - 1]), answer: per,
+        hint: () => `<p>Share ${total} equally into ${n} throws: ${total} ÷ ${n}.</p>`,
+        explain: () => groupsSVG(Math.min(n, 6), per) + `<p>${total} ÷ ${n} = <b>${per}</b> per throw (a unit rate).</p>` };
+    },
+  },
+];
+const SK = Object.fromEntries(SKILLS.map(s => [s.id, s]));
+const IDS = SKILLS.map(s => s.id);
+const topOf = id => SK[id].levels.length - 1;
+function makeQ(id, L) { const q = SK[id].gen(L); q.skill = id; q.level = L; return q; }
+
+/* ---------------------------------------------------------------- rewards */
+const BELTS = [
+  { lvl: 1, n: 'White', bg: '#f1f3f5', fg: '#222' }, { lvl: 2, n: 'Yellow', bg: '#ffd43b', fg: '#3b2a00' }, { lvl: 3, n: 'Orange', bg: '#ff922b', fg: '#3b1a00' },
+  { lvl: 5, n: 'Green', bg: '#40c057', fg: '#062b10' }, { lvl: 7, n: 'Blue', bg: '#339af0', fg: '#04213b' }, { lvl: 9, n: 'Purple', bg: '#9775fa', fg: '#1d0b4a' },
+  { lvl: 12, n: 'Brown', bg: '#8d5524', fg: '#fff' }, { lvl: 15, n: 'Red', bg: '#e03131', fg: '#fff' }, { lvl: 19, n: 'Black', bg: '#111', fg: '#fff' },
+  { lvl: 24, n: 'Shadow Master', bg: 'linear-gradient(90deg,#111,#7c3aed,#111)', fg: '#ffd43b' },
+];
+const beltFor = lvl => BELTS.filter(b => b.lvl <= lvl).pop();
+const xpFor = n => 50 * n * (n - 1);
+const levelFromXp = xp => { let n = 1; while (xpFor(n + 1) <= xp) n++; return n; };
+
+const LOOT = {
+  common: ['🗡️', '🏹', '🛡️', '🪃', '🪓', '⛓️', '🧨', '💣', '🔥', '💥', '⚡', '🌪️', '🪨', '🦂', '🐍', '🦅', '🐺', '🦈', '🐊', '🏮', '🎯', '🥊', '🔪', '🧭'],
+  rare: ['🐉', '🦖', '🌋', '☄️', '🌊', '🔮', '🧿', '⚔️', '🏯', '🗿', '🦍', '🐅'],
+  legend: ['💎', '👑', '🌌', '🪐', '🏆', '☠️', '🔱', '🌑', '👹'],
+};
+const SHOP = [
+  { id: 'dagger', slot: 'weapon', emoji: '🗡️', name: 'Dagger', price: 40 },
+  { id: 'boomer', slot: 'weapon', emoji: '🪃', name: 'Boomerang', price: 60 },
+  { id: 'bow', slot: 'weapon', emoji: '🏹', name: 'Bow', price: 90 },
+  { id: 'twin', slot: 'weapon', emoji: '⚔️', name: 'Twin blades', price: 140 },
+  { id: 'trident', slot: 'weapon', emoji: '🔱', name: 'Trident', price: 220 },
+  { id: 'wolf', slot: 'pet', emoji: '🐺', name: 'Wolf', price: 80 },
+  { id: 'hawk', slot: 'pet', emoji: '🦅', name: 'Hawk', price: 110 },
+  { id: 'snake', slot: 'pet', emoji: '🐍', name: 'Serpent', price: 150 },
+  { id: 'tiger', slot: 'pet', emoji: '🐅', name: 'Tiger', price: 200 },
+  { id: 'dragon', slot: 'pet', emoji: '🐉', name: 'Dragon', price: 350 },
+  { id: 'bamboo', slot: 'home', emoji: '🎋', name: 'Bamboo forest', price: 80, bg: 'linear-gradient(#0b2e1a,#14532d)', deco: ['🎋', '🎍'] },
+  { id: 'volcano', slot: 'home', emoji: '🌋', name: 'Volcano', price: 140, bg: 'linear-gradient(#2a0a0a,#7a1d0b 70%,#e8590c)', deco: ['🌋', '🔥'] },
+  { id: 'temple', slot: 'home', emoji: '🏯', name: 'Mountain temple', price: 180, bg: 'linear-gradient(#1a1440,#4a2c6e)', deco: ['🏯', '🗻'] },
+  { id: 'storm', slot: 'home', emoji: '⛈️', name: 'Storm peak', price: 220, bg: 'linear-gradient(#0d1321,#2b3a55)', deco: ['⛈️', '⚡'] },
+  { id: 'space', slot: 'home', emoji: '🌌', name: 'Space dojo', price: 320, bg: 'linear-gradient(#05010f,#1b0f45)', deco: ['🪐', '🌠'] },
+];
+const SHOP_BY = Object.fromEntries(SHOP.map(s => [s.id, s]));
+const PRAISE = ['Sharp!', 'Ninja skills! 🥷', 'Critical hit! 💥', 'Flawless!', 'Locked in! 🔒', 'Too easy!', 'Clean strike! ⚔️', 'Boom! 💥', 'Legendary!', 'Big brain! 🧠', 'Unstoppable!'];
+const GENTLE = ['Close — let’s break it down 🧠', 'Not quite. Check this out 👇', 'Good try. Look closer 👀'];
+const HERO_TALK = ['Ready to train.', 'Hiyaaa! 🥋', 'Numbers fear us.', 'One more mission?', 'Stay sharp.', 'The dojo awaits.', 'Our combo is growing!'];
+
+/* ---------------------------------------------------------------- state */
+function defaultState() {
+  return {
+    v: 1, name: '', ninja: '', created: Date.now(), placed: false, map: [],
+    skills: Object.fromEntries(IDS.map(id => [id, { level: 0, hist: [], done: false }])),
+    placedAt: {}, xp: 0, coins: 0, shownLevel: 1, loot: {}, owned: [], weapon: null, pet: null, home: null,
+    lastDay: null, dayStreak: 0, dailyBonus: false, days: {}, totals: { answered: 0, correct: 0 }, log: [],
+    settings: { voice: true, sound: true, slowPeek: false },
+  };
+}
+let state = load();
+function load() {
+  const d = defaultState();
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!s) return d;
+    const out = { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, totals: { ...d.totals, ...(s.totals || {}) } };
+    out.skills = Object.fromEntries(IDS.map(id => { const k = { ...d.skills[id], ...((s.skills || {})[id] || {}) }; k.level = clamp(k.level, 0, topOf(id)); return [id, k]; }));
+    out.map = (out.map || []).filter(id => IDS.includes(id));
+    return out;
+  } catch { return d; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { } }
+function touchDay() {
+  const t = todayStr(); if (state.lastDay === t) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  state.dayStreak = state.lastDay === todayStr(y) ? state.dayStreak + 1 : 1;
+  state.lastDay = t; state.dailyBonus = true; save();
+}
+function addCoins(n, el, run) {
+  state.coins += n; state.xp += n; if (run) run.coins += n;
+  const cv = $('#coinv'); if (cv) cv.textContent = state.coins;
+  if (el) floatText('+' + n + ' 🪙', el);
+  sfx.coin();
+}
+function drawLoot() {
+  const r = Math.random(), tier = r < 0.06 ? 'legend' : r < 0.32 ? 'rare' : 'common';
+  const e = pick(LOOT[tier]), isNew = !state.loot[e];
+  state.loot[e] = (state.loot[e] || 0) + 1; if (!isNew) state.coins += 5;
+  return { e, isNew, tier };
+}
+
+/* ---------------------------------------------------------------- sound + voice */
+const sfx = {
+  ctx: null,
+  ac() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { } } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; },
+  tone(f, at, dur, type = 'sine', vol = 0.13) {
+    if (!state.settings.sound) return; const c = this.ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  },
+  swoosh() {
+    if (!state.settings.sound) return; const c = this.ac(); if (!c) return;
+    const len = 0.22, b = c.createBuffer(1, c.sampleRate * len, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = 'bandpass'; f.frequency.setValueAtTime(800, c.currentTime); f.frequency.exponentialRampToValueAtTime(4000, c.currentTime + len);
+    g.gain.value = 0.25; s.buffer = b; s.connect(f).connect(g).connect(c.destination); s.start();
+  },
+  seq(notes, gap, type, vol, dur = 0.18) { notes.forEach((f, i) => this.tone(f, i * gap, dur, type, vol)); },
+  correct(streak = 0) { this.swoosh(); const k = Math.pow(2, Math.min(streak, 10) / 12); this.seq([440, 554, 659, 880].map(f => f * k), 0.06, 'square', 0.06); },
+  oops() { this.tone(220, 0, 0.16, 'triangle', 0.1); this.tone(185, 0.12, 0.22, 'triangle', 0.1); },
+  tick() { this.tone(660, 0, 0.08, 'sine', 0.07); },
+  coin() { this.tone(1319, 0.05, 0.07, 'square', 0.035); this.tone(1760, 0.1, 0.1, 'square', 0.035); },
+  fanfare() { this.swoosh(); this.seq([392, 523, 659, 784, 659, 784, 1047], 0.1, 'sawtooth', 0.06, 0.22); },
+  sparkle() { this.seq([1568, 1760, 2093, 2349, 2637], 0.05, 'sine', 0.07, 0.1); },
+  pop() { this.tone(700, 0, 0.06, 'square', 0.04); },
+};
+let voice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  voice = vs.find(v => /Daniel|Alex|Google US English|Aaron|Fred|Samantha/i.test(v.name)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!state.settings.voice || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ' ').replace(/−/g, ' minus ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/\s+/g, ' '));
+  u.rate = 0.92; u.pitch = 1; if (voice) u.voice = voice; speechSynthesis.speak(u);
+}
+
+/* ---------------------------------------------------------------- effects */
+const fx = $('#fx'), fctx = fx.getContext('2d'); let parts = [], fxOn = false;
+function sizeFx() { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', sizeFx); sizeFx();
+function confetti(x, y, n = 40, spread = 1) {
+  const cols = ['#ff5a36', '#ffd43b', '#37d67a', '#22d3ee', '#9b7bff', '#ff4d9d', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = (3 + Math.random() * 7) * spread;
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6 * spread, r: 4 + Math.random() * 5, c: pick(cols), life: 90 + Math.random() * 40, rot: Math.random() * 6, vr: Math.random() * 0.4 - 0.2, star: Math.random() < 0.4 });
+  }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(tickFx); }
+}
+function bigConfetti() { for (let i = 0; i < 5; i++) setTimeout(() => confetti(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * 0.3, 45, 1.2), i * 140); }
+function tickFx() {
+  const d = devicePixelRatio; fctx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => {
+    p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    fctx.save(); fctx.globalAlpha = Math.min(1, p.life / 30); fctx.translate(p.x * d, p.y * d); fctx.rotate(p.rot); fctx.fillStyle = p.c;
+    if (p.star) { const r = p.r * d * 1.3; fctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * 0.4 : r; fctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } fctx.closePath(); fctx.fill(); }
+    else fctx.fillRect(-p.r * d, -p.r * d * 0.6, p.r * 2 * d, p.r * 1.2 * d);
+    fctx.restore();
+  });
+  if (parts.length) requestAnimationFrame(tickFx); else { fxOn = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+}
+const centerOf = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+function floatText(txt, el) {
+  const [x, y] = centerOf(el), f = document.createElement('div');
+  f.className = 'float'; f.textContent = txt; f.style.left = x + 'px'; f.style.top = (y - 20) + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+function banner(txt, cls = '') { const b = document.createElement('div'); b.className = 'banner ' + cls; b.textContent = txt; document.body.appendChild(b); setTimeout(() => b.remove(), 1700); }
+function modal(html, ok = 'OK', cancel = null) {
+  return new Promise(res => {
+    const m = $('#modal');
+    m.innerHTML = `<div class="mbox">${html}<div class="row">${cancel ? `<button class="btn ghost" data-r="0">${cancel}</button>` : ''}<button class="btn primary" data-r="1">${ok}</button></div></div>`;
+    m.hidden = false;
+    m.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; sfx.pop(); m.hidden = true; m.innerHTML = ''; res(b.dataset.r === '1'); };
+  });
+}
+
+/* ---------------------------------------------------------------- one question */
+function askQuestion(q, ctx) {
+  return new Promise(resolve => {
+    const S = SK[q.skill], run = ctx.run, assess = !!ctx.assess;
+    let attempts = 0, hinted = false, locked = false, finished = false; const timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const finish = r => { if (finished) return; finished = true; timers.forEach(clearTimeout); resolve(r); };
+    const progress = ctx.label ? `<div class="prog-label">${ctx.label}</div>`
+      : `<div class="prog">${Array.from({ length: ctx.total }, (_, i) => `<i class="${i < ctx.idx ? (run.marks[i] ? 'ok' : 'meh') : i === ctx.idx ? 'now' : ''}"></i>`).join('')}</div>`;
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" id="quit" aria-label="Leave">✕</button>
+        <div class="grow">${progress}</div>
+        ${run.streak >= 2 ? `<span class="pill streak">🔥 ${run.streak}</span>` : ''}
+        <span class="pill">🪙 <b id="coinv">${state.coins}</b></span>
+      </div>
+      <div class="qcard" style="--isl:${S.color}">
+        <span class="isl-tag">${S.emoji} ${S.name}</span>
+        <div class="prompt"><span>${q.prompt}</span><button class="icon-btn" id="say" aria-label="Read aloud">🔊</button></div>
+        ${q.sub ? `<div class="sub">${q.sub}</div>` : ''}
+        <div class="visual" id="vis">${q.visual || ''}${q.flash ? `<div class="cover"><div class="cloud">💨</div><button class="btn" id="peek">👁️ Look again</button></div>` : ''}</div>
+        <div id="answers"></div>
+        <div class="feedback" id="fb"></div>
+        <div class="helpers" id="helpers">${assess ? `<button class="btn ghost" id="skip">🤷 Not sure</button>` : `<button class="btn" id="help">🧠 Hint</button>`}</div>
+        <div class="hintbox" id="hintbox"></div>
+      </div>`;
+    const fb = $('#fb'), hintbox = $('#hintbox'), ans = $('#answers'), vis = $('#vis');
+    const say = () => speak((q.speak || q.prompt) + (q.sub ? '. ' + q.sub : ''));
+    $('#say').onclick = say; later(say, 250);
+    $('#quit').onclick = async () => { if (await modal(`<div class="big-emoji">⛩️</div><h2>Leave the dojo?</h2><p>Your coins and progress are saved.</p>`, 'Yes, head out', 'Keep training')) finish({ aborted: true }); };
+
+    const peekMs = () => q.flash * (state.settings.slowPeek ? 1.8 : 1);
+    if (q.flash) {
+      later(() => { if (!locked) vis.classList.add('covered'); }, peekMs());
+      $('#peek').onclick = () => { hinted = true; vis.classList.remove('covered'); later(() => { if (!locked) vis.classList.add('covered'); }, peekMs()); };
+    }
+    const helpBtn = $('#help');
+    if (helpBtn) helpBtn.onclick = () => {
+      if (locked) return; hinted = true; helpBtn.disabled = true; helpBtn.style.opacity = .5; sfx.pop();
+      vis.classList.remove('covered'); if (q.type === 'line') { const m = $('#mid'); if (m) m.style.display = ''; }
+      hintbox.innerHTML = q.hint();
+    };
+    const skipBtn = $('#skip');
+    if (skipBtn) skipBtn.onclick = () => { if (locked) return; locked = true; sfx.tick(); fb.className = 'feedback'; fb.textContent = 'No problem — on to the next one 🧭'; addCoins(2, skipBtn, run); later(() => finish({ ok: false, firstTry: false, hinted: false }), 900); };
+    const showNext = () => { $('#helpers').innerHTML = `<button class="btn primary" id="next">Next ➜</button>`; $('#next').onclick = () => { sfx.pop(); finish({ ok: false, firstTry: false, hinted }); }; };
+
+    function correct(el) {
+      locked = true; vis.classList.remove('covered');
+      const firstTry = attempts === 0;
+      const gain = assess ? 5 : firstTry && !hinted ? 10 + Math.min(run.streak, 5) * 2 : firstTry ? 7 : 4;
+      if (firstTry) run.streak++;
+      sfx.correct(run.streak);
+      const [x, y] = centerOf(el); confetti(x, y, 34);
+      fb.className = 'feedback good'; fb.textContent = pick(PRAISE);
+      addCoins(gain, el, run);
+      let wait = 1300;
+      if (!assess && Math.random() < 0.12) { later(() => { banner('⚡ CRITICAL HIT! +20', 'crit'); sfx.sparkle(); addCoins(20, fb, run); }, 450); wait = 2000; }
+      else if (!assess && [3, 5, 10, 15, 20].includes(run.streak)) {
+        const t = { 3: '3× COMBO! 🔥', 5: '5× COMBO! ⚡⚡', 10: '10× ULTRA COMBO! 💀' }[run.streak] || `${run.streak}× COMBO! 🔥`;
+        later(() => { banner(t); sfx.fanfare(); }, 350); wait = 1900;
+      }
+      if (q.type === 'line') hintbox.innerHTML = '';
+      $('#helpers').innerHTML = '';
+      later(() => finish({ ok: true, firstTry, hinted }), wait);
+    }
+    function wrong(el, opts = {}) {
+      attempts++;
+      if (assess) {
+        locked = true; sfx.tick(); fb.className = 'feedback'; fb.textContent = 'Got it — thanks! 🧭';
+        addCoins(3, el || fb, run); $('#helpers').innerHTML = '';
+        later(() => finish({ ok: false, firstTry: false, hinted: false }), 1100); return;
+      }
+      run.streak = 0; sfx.oops();
+      if (attempts === 1 && !opts.final) {
+        fb.className = 'feedback warm'; fb.textContent = pick(GENTLE) + ' — try again!';
+        hinted = true; vis.classList.remove('covered'); hintbox.innerHTML = q.hint(); if (helpBtn) helpBtn.remove(); return;
+      }
+      locked = true; fb.className = 'feedback warm'; fb.textContent = 'Here’s the move — lock it in 💪';
+      hintbox.innerHTML = q.explain(); showNext();
+    }
+
+    if (q.type === 'choice') {
+      const ch = q.choices.slice(), key = c => typeof c.value === 'number' ? c.value : c.num;
+      if (!q.keepOrder && ch.every(c => Number.isFinite(key(c)))) ch.sort((a, b) => key(a) - key(b));
+      ans.className = 'answers' + (q.wide || ch.length === 2 ? ' wide' : '');
+      ans.innerHTML = ch.map((c, i) => `<button class="choice" data-i="${i}">${c.label}</button>`).join('');
+      ans.querySelectorAll('.choice').forEach(btn => btn.onclick = () => {
+        if (locked) return;
+        const c = ch[+btn.dataset.i];
+        if (c.value === q.answer) { btn.classList.add('good'); ans.querySelectorAll('.choice').forEach(b => b.disabled = true); correct(btn); }
+        else {
+          btn.classList.add('nope'); btn.disabled = true; wrong(btn, { final: ch.length <= 2 });
+          if (locked && !assess) ans.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (ch[+b.dataset.i].value === q.answer) b.classList.add('reveal'); });
+        }
+      });
+    }
+
+    if (q.type === 'line') {
+      ans.innerHTML = `<div class="lineWrap">${lineSVG(q)}</div><div class="row"><button class="btn go huge" id="launch" disabled style="opacity:.5">Drop! 🥷</button></div>`;
+      const svg = ans.querySelector('svg'), rocket = $('#rocket'), flag = $('#flag'), launch = $('#launch');
+      const X = v => 60 + (v - q.min) / (q.max - q.min) * 880, step = q.step || 1;
+      let val = null, dragging = false;
+      const place = e => {
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+        val = Math.round(clamp(q.min + (p.x - 60) / 880 * (q.max - q.min), q.min, q.max) / step) * step;
+        rocket.style.display = ''; rocket.setAttribute('transform', `translate(${X(val)},0)`);
+        launch.disabled = false; launch.style.opacity = 1;
+      };
+      svg.addEventListener('pointerdown', e => { if (locked) return; dragging = true; svg.setPointerCapture(e.pointerId); place(e); });
+      svg.addEventListener('pointermove', e => { if (dragging && !locked) place(e); });
+      svg.addEventListener('pointerup', () => { dragging = false; });
+      launch.onclick = () => {
+        if (locked || val == null) return;
+        const off = Math.abs(val - q.answer);
+        flag.style.display = ''; flag.setAttribute('transform', `translate(${X(q.answer)},0)`); $('#flagT').textContent = q.flagFmt ? q.flagFmt() : (q.fmt || fInt)(q.answer);
+        launch.disabled = true; launch.style.opacity = .5;
+        if (off <= q.tol + 1e-9) correct(launch);
+        else {
+          const close = off <= q.tol * 2.5;
+          if (!assess && close) addCoins(3, launch, run);
+          wrong(launch, { final: true });
+          if (!assess) fb.textContent = (close ? 'So close! 🎯 ' : '') + 'The green flag shows where it lives.';
+        }
+      };
+    }
+
+    if (q.type === 'objects' && q.mode === 'fill') {
+      const fixed = q.fixed || 0; let placed = 0, pile = q.pileN;
+      ans.innerHTML = `<div class="trays" id="trays"></div><p class="muted" style="text-align:center;margin:8px 0 4px">Tap gear to load it 👇 · tap the tray to take it back</p><div class="pile" id="pile"></div><div class="row"><button class="btn go huge" id="check">Check ✓</button></div>`;
+      const draw = () => {
+        let h = '';
+        for (let f = 0; f < q.cells / 10; f++) {
+          h += '<div class="tray">';
+          for (let i = f * 10; i < f * 10 + 10; i++) { const isF = i < fixed, has = i < fixed + placed; h += `<button class="cell ${isF ? 'fixed' : ''}" data-c="${i}">${has ? (isF ? q.fixedEmoji : q.emoji) : ''}</button>`; }
+          h += '</div>';
+        }
+        $('#trays').innerHTML = h;
+        $('#pile').innerHTML = pile ? Array.from({ length: pile }, (_, i) => `<button class="toy" data-p="${i}" style="transform:rotate(${(i * 37) % 30 - 15}deg)">${q.emoji}</button>`).join('') : '<span class="muted">Pile is empty</span>';
+        $('#trays').querySelectorAll('.cell').forEach(c => c.onclick = () => { const i = +c.dataset.c; if (locked || i < fixed || i >= fixed + placed) return; placed--; pile++; sfx.tone(440, 0, .08, 'sine', .08); draw(); });
+        $('#pile').querySelectorAll('.toy').forEach(t => t.onclick = () => {
+          if (locked || fixed + placed >= q.cells) return;
+          placed++; pile--; sfx.tone(500 + placed * 40, 0, .08, 'square', .05); draw();
+          const cell = $('#trays').querySelector(`[data-c="${fixed + placed - 1}"]`); if (cell) cell.classList.add('drop');
+        });
+      };
+      draw();
+      $('#check').onclick = () => {
+        if (locked) return;
+        const tot = fixed + placed;
+        if (tot === q.target) correct($('#check'));
+        else { wrong($('#check')); if (!assess && !locked) fb.textContent = `You loaded ${placed}${fixed ? ` (${tot} in all)` : ''}. ${tot < q.target ? 'Need more!' : 'Too many — take some back!'}`; }
+      };
+    }
+
+    if (q.type === 'objects' && q.mode === 'share') {
+      const plates = Array(q.plates).fill(0); let pile = q.total;
+      ans.innerHTML = `<div class="pile" id="pile"></div><p class="muted" style="text-align:center;margin:8px 0 4px">Tap a ninja to give one ${q.emoji}. Tap a ${q.emoji} on a plate to take it back.</p><div class="plates" id="plates"></div><div class="row"><button class="btn go huge" id="check">Check ✓</button></div>`;
+      const draw = () => {
+        $('#pile').innerHTML = pile ? Array.from({ length: pile }, () => `<span class="toy">${q.emoji}</span>`).join('') : '<span class="muted">The pile is empty!</span>';
+        $('#plates').innerHTML = plates.map((n, i) => `<button class="plate" data-i="${i}"><span class="face">${['🥷', '🐺', '🦅', '🐉'][i]}</span><span class="on">${Array.from({ length: n }, () => `<span class="toy">${q.emoji}</span>`).join('')}</span></button>`).join('');
+        $('#plates').querySelectorAll('.plate').forEach(p => p.onclick = e => {
+          if (locked) return; const i = +p.dataset.i;
+          if (e.target.closest('.on .toy')) { plates[i]--; pile++; sfx.tone(440, 0, .08, 'sine', .08); }
+          else if (pile > 0) { plates[i]++; pile--; sfx.tone(500 + plates[i] * 50, 0, .08, 'square', .05); }
+          draw();
+        });
+      };
+      draw();
+      $('#check').onclick = () => {
+        if (locked) return;
+        if (pile < q.plates && plates.every(n => n === plates[0])) correct($('#check'));
+        else { wrong($('#check')); if (!assess && !locked) fb.textContent = !plates.every(n => n === plates[0]) ? 'Some ninjas got more than others. Make it fair!' : `You can still give every ninja one more!`; }
+      };
+    }
+
+    if (q.type === 'build') {
+      let t = 0, o = 0;
+      ans.innerHTML = `<div class="visual" id="bvis"></div><div class="builder">
+          <div class="stepper"><h4>Gold bars (10)</h4><div class="ctrl"><button data-d="t-">−</button><b id="tv">0</b><button data-d="t+">+</button></div></div>
+          <div class="stepper"><h4>Coins (1)</h4><div class="ctrl"><button data-d="o-">−</button><b id="ov">0</b><button data-d="o+">+</button></div></div>
+        </div><div class="row"><button class="btn go huge" id="check">Check ✓</button></div>`;
+      const draw = () => { $('#bvis').innerHTML = blocksRaw(0, 0, t, o); $('#tv').textContent = t; $('#ov').textContent = o; };
+      draw();
+      ans.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+        if (locked) return; sfx.pop(); const d = b.dataset.d;
+        if (d === 't+') t = Math.min(9, t + 1); if (d === 't-') t = Math.max(0, t - 1);
+        if (d === 'o+') o = Math.min(19, o + 1); if (d === 'o-') o = Math.max(0, o - 1);
+        draw();
+      });
+      $('#check').onclick = () => {
+        if (locked) return; const v = t * 10 + o;
+        if (v === q.answer) { if (o >= 10) banner('10 coins = 1 bar! 🔁'); correct($('#check')); }
+        else { wrong($('#check')); if (!assess && !locked) fb.textContent = `That’s ${v} gold. We need ${q.answer}. ${v < q.answer ? 'Add more!' : 'Too much — take some away!'}`; }
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- mastery */
+function record(q, res) {
+  const sk = state.skills[q.skill], d = todayStr(), top = topOf(q.skill);
+  const clean = res.ok && res.firstTry && !res.hinted;
+  state.totals.answered++; if (clean) state.totals.correct++;
+  state.days[d] = (state.days[d] || 0) + 1;
+  state.log.push({ t: Date.now(), s: q.skill, l: q.level, ok: res.ok, c: clean, h: !!res.hinted });
+  if (state.log.length > 2000) state.log = state.log.slice(-2000);
+  if (q.level !== sk.level || sk.done) return null;
+  if (res.ok && res.firstTry && res.hinted) return null;
+  sk.hist.push(clean);
+  if (sk.hist.slice(-5).filter(Boolean).length >= 4) { if (sk.level >= top) sk.done = true; else sk.level++; sk.hist = []; return 'up'; }
+  const last3 = sk.hist.slice(-3);
+  if (sk.level > 0 && last3.length === 3 && last3.every(x => !x)) { sk.level--; sk.hist = []; return 'down'; }
+  return null;
+}
+const doneCount = id => state.skills[id].done ? topOf(id) + 1 : state.skills[id].level;
+const pctOf = id => Math.round(doneCount(id) / (topOf(id) + 1) * 100);
+const gradeOf = id => SK[id].levels[state.skills[id].level][1];
+function reviewLevel(id) { const sk = state.skills[id], top = topOf(id); return sk.done ? rnd(Math.max(0, top - 2), top) : rnd(Math.max(0, sk.level - 2), sk.level - 1); }
+
+function chooseQuestion(run, i) {
+  if (run.mode === 'island') {
+    const sk = state.skills[run.skillId]; let L;
+    if (sk.done) L = reviewLevel(run.skillId);
+    else { L = sk.level; if (L > 0 && (i === 0 || Math.random() < 0.2)) L = i === 0 ? L - 1 : rnd(0, L - 1); }
+    return makeQ(run.skillId, L);
+  }
+  const review = IDS.filter(id => state.skills[id].level > 0 || state.skills[id].done), recent = run.recent.slice(-2);
+  let id, L;
+  if ((i === 0 || Math.random() < 0.25) && review.length) {
+    const fresh = review.filter(x => !recent.includes(x)); id = pick(fresh.length ? fresh : review); L = reviewLevel(id);
+  } else {
+    const opts = run.focus.filter(x => !(recent.length === 2 && recent.every(r => r === x))); id = pick(opts.length ? opts : run.focus);
+    const sk = state.skills[id]; L = sk.done ? reviewLevel(id) : sk.level;
+  }
+  run.recent.push(id);
+  return makeQ(id, L);
+}
+
+/* ---------------------------------------------------------------- missions */
+async function playRun(mode, skillId) {
+  touchDay();
+  const frontier = IDS.filter(id => !state.skills[id].done);
+  const focus = (frontier.length ? shuffle(frontier) : shuffle(IDS)).sort((a, b) => gradeOf(a) - gradeOf(b) || pctOf(a) - pctOf(b)).slice(0, 3);
+  const run = { mode, skillId, total: mode === 'island' ? 8 : 10, streak: 0, coins: 0, marks: [], recent: [], focus };
+  for (let i = 0; i < run.total; i++) {
+    const q = chooseQuestion(run, i);
+    const res = await askQuestion(q, { run, idx: i, total: run.total });
+    if (res.aborted) { save(); return renderHome(); }
+    run.marks.push(res.ok && res.firstTry);
+    const change = record(q, res); save();
+    if (change === 'up') await celebrateSkill(q.skill, run);
+    await checkPlayerLevel();
+  }
+  await endRun(run);
+}
+async function celebrateSkill(id, run) {
+  const S = SK[id], sk = state.skills[id];
+  sfx.fanfare(); bigConfetti(); addCoins(25, null, run);
+  await modal(`<div class="big-emoji">${sk.done ? '🏆' : '⚡'}</div><h2>${sk.done ? `${S.name} MASTERED!` : `${S.name} rank up!`}</h2>
+    <p>${sk.done ? 'Every level cleared. That’s grade-level power!' : `Next challenge: <b>${S.levels[sk.level][0]}</b>`}</p>
+    <div class="xpbar" style="width:100%"><i style="width:${pctOf(id)}%"></i></div><p class="muted">+25 bonus coins 🪙</p>`, 'Let’s go ➜');
+}
+async function checkPlayerLevel() {
+  const lvl = levelFromXp(state.xp); if (lvl <= state.shownLevel) return;
+  const oldB = beltFor(state.shownLevel), newB = beltFor(lvl); state.shownLevel = lvl; save();
+  sfx.fanfare(); bigConfetti();
+  await modal(newB !== oldB
+    ? `<div class="big-emoji">🥋</div><h2>${newB.n} Belt!</h2><p>You reached level ${lvl}. New belt earned!</p><div class="belt" style="position:static;transform:none;display:inline-block;background:${newB.bg};color:${newB.fg}">${newB.n.toUpperCase()} BELT</div>`
+    : `<div class="big-emoji">⬆️</div><h2>Level ${lvl}!</h2><p>Power level rising.</p>`, 'Hiyaa!');
+}
+async function endRun(run) {
+  const good = run.marks.filter(Boolean).length, daily = state.dailyBonus; state.dailyBonus = false;
+  const got = Array.from({ length: daily ? 2 : 1 }, drawLoot); save();
+  app.innerHTML = `<div class="card" style="text-align:center">
+      <h1>Mission complete! ⚔️</h1>
+      <div class="bigstat"><span class="pill">🎯 ${good} / ${run.total}</span><span class="pill">🪙 +${run.coins}</span></div>
+      <p class="muted">${daily ? 'Daily bonus: 2 loot drops today!' : 'You earned a loot crate!'}</p>
+      <span class="chest" id="chest">🧰</span><p id="tapmsg"><b>Tap to crack it open!</b></p>
+      <div class="reveal-stickers" id="rev"></div>
+      <div class="row" id="after" style="display:none"><button class="btn" id="home">⛩️ Dojo</button><button class="btn primary" id="again">▶ Next mission</button></div>
+    </div>`;
+  sfx.fanfare(); bigConfetti(); speak('Mission complete! Open your loot!');
+  $('#chest').onclick = () => {
+    $('#chest').remove(); $('#tapmsg').remove(); sfx.sparkle(); bigConfetti();
+    $('#rev').innerHTML = got.map((g, i) => `<div class="stk ${g.tier}" style="animation-delay:${i * 0.25}s">${g.e}${g.isNew ? '<span class="tag-new">NEW!</span>' : `<small>×${state.loot[g.e]}</small>`}</div>`).join('');
+    const msg = got.some(g => g.tier === 'legend') ? 'LEGENDARY DROP!! 🤯' : got.some(g => g.tier === 'rare') ? 'Rare drop! ✨' : 'New gear for the vault!';
+    $('#rev').insertAdjacentHTML('afterend', `<p><b>${msg}</b>${got.some(g => !g.isNew) ? '<br><span class="muted">Duplicates give +5 coins</span>' : ''}</p>`);
+    $('#after').style.display = '';
+  };
+  $('#home').onclick = () => renderHome();
+  $('#again').onclick = () => playRun(run.mode, run.skillId);
+}
+
+/* ---------------------------------------------------------------- placement trials
+   Climbs two levels after each right answer; on a miss steps back one level
+   (to check the skipped level) or retries once. Placement = first level not passed. */
+async function playMap() {
+  touchDay();
+  for (const id of IDS.filter(x => !state.map.includes(x))) {
+    const S = SK[id], k = state.map.length + 1, top = topOf(id);
+    const go = await modal(`<div class="big-emoji">${S.emoji}</div><h2>Trial ${k}: ${S.name}</h2><p>${S.intro}</p><p class="muted">These start easy and get HARD fast — that’s on purpose. If you don’t know, tap 🤷.</p>`, 'Begin ➜', 'Later');
+    if (!go) return renderHome();
+    const run = { streak: 0, coins: 0, marks: [] }, miss = {};
+    let L = 0, passed = -1;
+    for (let n = 0; n < 10; n++) {
+      const res = await askQuestion(makeQ(id, L), { run, assess: true, label: `🗺️ Trial ${k} of ${IDS.length} · ${S.name}` });
+      if (res.aborted) return renderHome();
+      if (res.ok) {
+        passed = Math.max(passed, L); if (L >= top) break;
+        const nx = miss[L + 1] ? L + 1 : Math.min(top, L + 2);
+        if ((miss[nx] || 0) >= 2) break;
+        L = nx;
+      } else {
+        miss[L] = (miss[L] || 0) + 1;
+        if (L - 1 > passed) L = L - 1; else if (miss[L] >= 2) break;
+      }
+    }
+    const sk = state.skills[id];
+    if (passed >= top) { sk.level = top; sk.done = true; } else { sk.level = passed + 1; sk.done = false; }
+    sk.hist = []; state.placedAt[id] = sk.level; state.map.push(id);
+    const st = drawLoot(); save();
+    sfx.fanfare(); bigConfetti();
+    await modal(`<div class="big-emoji">🚩</div><h2>${S.name} trial done!</h2>
+      <p>Your training starts at: <b>${sk.done ? 'MASTERED' : S.levels[sk.level][0]}</b></p>
+      <div class="xpbar" style="width:100%"><i style="width:${pctOf(id)}%"></i></div>
+      <p>Loot found:</p><div class="reveal-stickers"><div class="stk ${st.tier}">${st.e}</div></div>`, k < IDS.length ? 'Next trial ➜' : 'See my dojo ⛩️');
+    await checkPlayerLevel();
+  }
+  state.placed = true; save(); sfx.fanfare(); bigConfetti();
+  await modal(`<div class="big-emoji">⛩️</div><h2>Your training plan is ready!</h2><p>Every mission is now built for you. Rank up each dojo, earn belts and gear, and fill your loot vault.</p>`, 'Start training ➜');
+  renderHome();
+}
+
+/* ---------------------------------------------------------------- screens */
+function arenaHTML() {
+  const lvl = levelFromXp(state.xp), belt = beltFor(lvl), home = SHOP_BY[state.home];
+  const lo = xpFor(lvl), hi = xpFor(lvl + 1), pct = Math.round((state.xp - lo) / (hi - lo) * 100);
+  const w = SHOP_BY[state.weapon], p = SHOP_BY[state.pet];
+  return `<div class="arena" style="background:${home ? home.bg : 'linear-gradient(#1a1f3a,#0f1220)'}">
+    <div class="scene"><span>${home ? home.deco[0] : '🏮'}</span><span>${home ? home.deco[1] : '🏮'}</span></div>
+    <div class="rank">${esc(state.ninja || state.name)} · Lv ${lvl}<div class="xpbar"><i style="width:${pct}%"></i></div></div>
+    <div class="bubble" id="bubble">${state.placed ? pick(HERO_TALK) : 'Complete the trials to unlock training!'}</div>
+    <div class="hero" id="hero">${p ? `<span class="pet">${p.emoji}</span>` : ''}<span class="ninja">🥷</span>${w ? `<span class="weapon">${w.emoji}</span>` : ''}</div>
+    <div class="belt" style="background:${belt.bg};color:${belt.fg}">${belt.n.toUpperCase()} BELT</div>
+  </div>`;
+}
+function bindHero() {
+  const h = $('#hero'); if (!h) return;
+  h.onclick = () => { h.classList.remove('happy'); void h.offsetWidth; h.classList.add('happy'); sfx.swoosh(); const [x, y] = centerOf(h); confetti(x, y, 14, .6); const t = pick(HERO_TALK); $('#bubble').textContent = t; };
+}
+function renderHome() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (!state.name) return renderWelcome();
+  const explored = state.map.length;
+  app.innerHTML = `
+    <div class="hello"><h1>Welcome back, ${esc(state.name)}</h1>
+      ${state.dayStreak > 0 ? `<span class="pill streak" title="Days in a row">🔥 ${state.dayStreak}</span>` : ''}
+      <span class="pill">🪙 <b id="coinv">${state.coins}</b></span></div>
+    ${arenaHTML()}
+    <div style="margin-top:16px">${state.placed
+      ? `<button class="btn primary huge" id="play">⚔️ Start Mission</button>`
+      : `<button class="btn primary huge" id="map">🗺️ ${explored ? `Continue trials (${explored}/${IDS.length})` : 'Begin the Dojo Trials'}</button>`}</div>
+    <h3 class="section-title">${state.placed ? 'Train a dojo' : 'Dojos'}</h3>
+    <div class="islands">${SKILLS.map(S => {
+      const known = state.map.includes(S.id), sk = state.skills[S.id];
+      return `<button class="island ${known ? '' : 'fog'}" data-id="${S.id}" style="background:linear-gradient(160deg,${S.color},#14182b)" ${state.placed ? '' : 'disabled'}>
+        ${sk.done ? '<span class="badge">MASTER</span>' : ''}<div class="e">${known ? S.emoji : '❔'}</div><div class="n">${S.name}</div>
+        <div class="lv">${known ? (sk.done ? 'All ranks cleared' : `Rank ${sk.level + 1} / ${S.levels.length}`) : 'Locked'}</div>
+        <div class="bar"><i style="width:${known ? pctOf(S.id) : 0}%"></i></div></button>`;
+    }).join('')}</div>
+    <div class="nav"><button class="btn" id="album"><span>🗃️</span>Loot vault</button><button class="btn" id="shop"><span>🛒</span>Armory</button><button class="btn" id="parent"><span>🔒</span>Grown-ups</button></div>`;
+  bindHero();
+  const play = $('#play'); if (play) play.onclick = () => { sfx.pop(); playRun('adventure'); };
+  const map = $('#map'); if (map) map.onclick = () => { sfx.pop(); playMap(); };
+  document.querySelectorAll('.island').forEach(b => b.onclick = () => { sfx.pop(); playRun('island', b.dataset.id); });
+  $('#album').onclick = renderAlbum; $('#shop').onclick = renderShop; $('#parent').onclick = parentGate;
+}
+function renderWelcome() {
+  app.innerHTML = `<div class="card" style="text-align:center;margin-top:20px">
+      <div class="big-emoji" style="font-size:6rem">🥷</div>
+      <h1>NUMBER DOJO</h1>
+      <p>Train your number skills. Earn belts, gear and legendary loot.</p>
+      <p><b>What’s your name?</b></p><input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="Your name">
+      <p style="margin-top:18px"><b>Pick your ninja name</b></p><input type="text" id="nj" maxlength="20" autocomplete="off" placeholder="Shadow Fox">
+      <div class="row"><button class="btn primary huge" id="go">Enter the dojo ➜</button></div></div>`;
+  $('#go').onclick = async () => {
+    const nm = $('#nm').value.trim(); if (!nm) { $('#nm').focus(); return; }
+    state.name = nm; state.ninja = $('#nj').value.trim() || 'Shadow Fox'; save();
+    sfx.fanfare(); bigConfetti();
+    await modal(`<div class="big-emoji">🗺️</div><h2>Welcome, ${esc(state.ninja)}.</h2>
+      <p>First: the <b>Dojo Trials</b> — ${IDS.length} short challenges so the dojo knows where to start your training.</p>
+      <p>They begin easy and get hard fast — even up to middle-school stuff. Nobody gets them all. If you don’t know, tap <b>🤷 Not sure</b>.</p>`, 'I’m ready ➜');
+    renderHome();
+  };
+}
+function backBar(title) { return `<div class="topbar"><button class="icon-btn" id="back" aria-label="Back">←</button><h2 class="grow" style="margin:0">${title}</h2><span class="pill">🪙 <b id="coinv">${state.coins}</b></span></div>`; }
+function renderAlbum() {
+  const all = [...LOOT.common, ...LOOT.rare, ...LOOT.legend], have = all.filter(e => state.loot[e]).length;
+  app.innerHTML = backBar('🗃️ Loot Vault') + `<div class="card"><b>${have} / ${all.length}</b> collected<div class="xpbar" style="width:100%"><i style="width:${have / all.length * 100}%"></i></div>
+      <p class="muted" style="margin:.6em 0 0">Every mission drops a loot crate. Rare and legendary drops are… rare.</p></div>
+    ${['common', 'rare', 'legend'].map(t => `<h3 class="section-title">${{ common: 'Gear', rare: '✨ Rare', legend: '👑 Legendary' }[t]}</h3>
+      <div class="grid">${LOOT[t].map(e => `<div class="stk ${state.loot[e] ? t : 'none'}">${e}${state.loot[e] > 1 ? `<small>×${state.loot[e]}</small>` : ''}</div>`).join('')}</div>`).join('')}`;
+  $('#back').onclick = renderHome;
+}
+function renderShop() {
+  app.innerHTML = backBar('🛒 Armory') + arenaHTML() + `<h3 class="section-title">Weapons</h3><div class="grid" id="g1"></div><h3 class="section-title">Companions</h3><div class="grid" id="g2"></div><h3 class="section-title">Arenas</h3><div class="grid" id="g3"></div>`;
+  bindHero();
+  const item = s => { const owned = state.owned.includes(s.id), on = state[s.slot] === s.id; return `<button class="shopitem ${on ? 'on' : ''}" data-id="${s.id}"><span class="e">${s.emoji}</span><span>${s.name}</span><span class="price">${owned ? (on ? 'Equipped ✓' : 'Tap to equip') : `🪙 ${s.price}`}</span></button>`; };
+  $('#g1').innerHTML = SHOP.filter(s => s.slot === 'weapon').map(item).join('');
+  $('#g2').innerHTML = SHOP.filter(s => s.slot === 'pet').map(item).join('');
+  $('#g3').innerHTML = SHOP.filter(s => s.slot === 'home').map(item).join('');
+  app.querySelectorAll('.shopitem').forEach(b => b.onclick = async () => {
+    const s = SHOP_BY[b.dataset.id];
+    if (state.owned.includes(s.id)) { state[s.slot] = state[s.slot] === s.id ? null : s.id; sfx.swoosh(); save(); return renderShop(); }
+    if (state.coins < s.price) { sfx.oops(); await modal(`<div class="big-emoji">🪙</div><h2>Not enough coins</h2><p>You need <b>${s.price - state.coins}</b> more. Run a mission to earn them!</p>`, 'OK'); return; }
+    if (!(await modal(`<div class="big-emoji">${s.emoji}</div><h2>${s.name}</h2><p>Buy for 🪙 ${s.price}?</p>`, 'Buy it', 'Not now'))) return;
+    state.coins -= s.price; state.owned.push(s.id); state[s.slot] = s.id; save(); sfx.fanfare(); bigConfetti(); renderShop();
+  });
+  $('#back').onclick = renderHome;
+}
+
+/* ---------------------------------------------------------------- grown-ups */
+function parentGate() {
+  const a = rnd(6, 9), b = rnd(12, 19);
+  app.innerHTML = backBar('🔒 Grown-ups') + `<div class="card" style="text-align:center"><p>For grown-ups: what is <b>${a} × ${b}</b>?</p><input type="number" id="pg" inputmode="numeric"><div class="row"><button class="btn primary" id="pgo">Enter</button></div></div>`;
+  $('#back').onclick = renderHome;
+  const go = () => { if (+$('#pg').value === a * b) renderParent(); else { $('#pg').value = ''; sfx.oops(); } };
+  $('#pgo').onclick = go; $('#pg').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+const gradeLabel = g => g === 0 ? 'K' : g >= 7 ? '7 (stretch)' : String(g);
+function renderParent() {
+  const acc = id => { const l = state.log.filter(x => x.s === id).slice(-20); return l.length ? Math.round(l.filter(x => x.c).length / l.length * 100) + '%' : '—'; };
+  const tries = id => state.log.filter(x => x.s === id).length;
+  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = todayStr(d); return [k, state.days[k] || 0, d]; });
+  const maxD = Math.max(10, ...days.map(d => d[1])), Tt = state.totals;
+  const totalLv = IDS.reduce((s, id) => s + topOf(id) + 1, 0), doneLv = IDS.reduce((s, id) => s + doneCount(id), 0);
+  const g6 = IDS.reduce((s, id) => s + SK[id].levels.filter(l => l[1] <= 6).length, 0);
+  const g6done = IDS.reduce((s, id) => s + SK[id].levels.filter((l, i) => l[1] <= 6 && i < doneCount(id)).length, 0);
+  const working = state.placed ? IDS.map(id => state.skills[id].done ? Math.max(...SK[id].levels.map(l => l[1])) : gradeOf(id)) : [];
+  const est = working.length ? (working.reduce((a, b) => a + b, 0) / working.length) : null;
+  app.innerHTML = backBar('Grown-ups') + `<div class="parent">
+    <div class="card">
+      <h3>Path to 6th-grade level</h3>
+      <p><b>${g6done} / ${g6}</b> grade-K-to-6 levels mastered (${Math.round(g6done / g6 * 100)}%). ${est != null ? `Average working level across dojos: <b>≈ grade ${est.toFixed(1)}</b>.` : 'Finish the placement trials to see a grade estimate.'}</p>
+      <div class="xpbar" style="width:100%;height:16px"><i style="width:${g6done / g6 * 100}%"></i></div>
+      <p class="muted">The top level of each dojo matches a 5th–6th grade skill (one Combo Moves level is a 7th-grade stretch). Mastering every level ≈ on track for 6th-grade number work.</p>
+      <p>${esc(state.name)} has answered <b>${Tt.answered}</b> questions; <b>${Tt.answered ? Math.round(Tt.correct / Tt.answered * 100) : 0}%</b> right first time without hints. Streak: <b>${state.dayStreak}</b> day(s). Last played: <b>${state.lastDay || '—'}</b>.</p>
+      <h4 style="margin-bottom:0">Questions per day (last 14 days)</h4>
+      <div class="bars">${days.map(([k, v, d]) => `<div style="height:${v / maxD * 100}%" title="${k}: ${v}"><span>${d.getDate()}</span></div>`).join('')}</div><div style="height:18px"></div>
+    </div>
+    <div class="card" style="margin-top:12px;overflow-x:auto">
+      <h3>Dojos</h3>
+      <table class="ptable"><tr><th>Dojo</th><th>Working on</th><th>Grade</th><th>Placed at</th><th>Progress</th><th>Recent</th><th>Tries</th></tr>
+      ${SKILLS.map(S => { const sk = state.skills[S.id], pl = state.placedAt[S.id]; return `<tr><td>${S.emoji} ${S.name}</td><td>${sk.done ? 'All mastered' : `${sk.level + 1}. ${S.levels[sk.level][0]}`}</td><td>${sk.done ? '✓' : gradeLabel(S.levels[sk.level][1])}</td><td>${pl != null ? (pl > topOf(S.id) ? '—' : `${pl + 1} (gr ${gradeLabel(S.levels[Math.min(pl, topOf(S.id))][1])})`) : '—'}</td><td><div class="mini"><i style="width:${pctOf(S.id)}%"></i></div></td><td>${acc(S.id)}</td><td>${tries(S.id)}</td></tr>`; }).join('')}
+      </table>
+      <p class="muted">“Recent” = share of the last 20 answers right on the first try without a hint. A level is mastered at 4 of the last 5. Three misses in a row quietly drop one level.</p>
+      <details><summary>All levels and grades</summary>${SKILLS.map(S => `<p><b>${S.emoji} ${S.name}</b>: ${S.levels.map((l, i) => `${i + 1}. ${l[0]} (${gradeLabel(l[1])})`).join(' · ')}</p>`).join('')}</details>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Settings</h3>
+      <label class="toggle">Read questions aloud <input type="checkbox" id="sv" ${state.settings.voice ? 'checked' : ''}></label>
+      <label class="toggle">Sound effects <input type="checkbox" id="ss" ${state.settings.sound ? 'checked' : ''}></label>
+      <label class="toggle">Longer “quick sight” flashes (~5s) <input type="checkbox" id="sp" ${state.settings.slowPeek ? 'checked' : ''}></label>
+      <label class="toggle">Child’s name <input type="text" id="snm" value="${esc(state.name)}" style="max-width:180px;font-size:1rem;padding:8px"></label>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="redo">🗺️ Redo placement trials</button>
+        <button class="btn" id="exp">⬇️ Export progress</button>
+        <label class="btn" style="cursor:pointer">⬆️ Import<input type="file" id="imp" accept="application/json" hidden></label>
+        <button class="btn ghost" id="reset">Reset everything</button>
+      </div>
+      <p class="muted">Progress is saved in this browser on this device only. Use Export/Import to move it.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>How it works</h3>
+      <ul>
+        <li><b>Placement trials</b> — each dojo jumps up two levels after a right answer and steps back after a miss, so it finds his level quickly (≈4–8 questions per dojo) without drilling what’s too hard. Wrong answers get neutral feedback here.</li>
+        <li><b>Quantity first, at every level</b> — throwing stars for counting, gold coins/bars/gem crates for place value, sliced logs and 100-grids for fractions/decimals/percent, a lava number line for magnitude and negatives, and hands-on loading and sharing in The Forge.</li>
+        <li><b>No timers.</b> Wrong answers get a picture hint and a second try; then a worked explanation.</li>
+        <li><b>Rewards</b> — coins, combo streaks, random critical hits, belt ranks, armory gear, and a loot crate after every mission (two on the first of the day).</li>
+        <li><b>Short missions</b> — 10 questions (~5–8 minutes). Daily practice beats long sessions.</li>
+        <li>Levels follow the usual U.S. (Common Core) order. This is a practice tool, not a formal assessment.</li>
+      </ul>
+    </div></div>`;
+  $('#back').onclick = renderHome;
+  $('#sv').onchange = e => { state.settings.voice = e.target.checked; save(); };
+  $('#ss').onchange = e => { state.settings.sound = e.target.checked; save(); };
+  $('#sp').onchange = e => { state.settings.slowPeek = e.target.checked; save(); };
+  $('#snm').onchange = e => { const v = e.target.value.trim(); if (v) { state.name = v; save(); } };
+  $('#redo').onclick = async () => {
+    if (!(await modal('<h2>Redo the placement trials?</h2><p>Dojo levels are re-measured. Coins, loot, belt and gear are kept.</p>', 'Redo', 'Cancel'))) return;
+    state.placed = false; state.map = []; state.placedAt = {}; IDS.forEach(id => state.skills[id] = { level: 0, hist: [], done: false }); save(); renderHome();
+  };
+  $('#exp').onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `number-dojo-${todayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  $('#imp').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const s = JSON.parse(await f.text()); if (!s || !s.skills) throw 0; localStorage.setItem(KEY, JSON.stringify(s)); state = load(); await modal('<h2>Imported ✓</h2>', 'OK'); renderParent(); }
+    catch { modal('<h2>That file didn’t work</h2><p>Choose a file made by “Export progress”.</p>', 'OK'); }
+  };
+  $('#reset').onclick = async () => {
+    if (!(await modal('<h2>Reset everything?</h2><p>This erases all progress, coins, loot and gear on this device. It cannot be undone.</p>', 'Erase all', 'Cancel'))) return;
+    state = defaultState(); save(); renderHome();
+  };
+}
+
+renderHome();
+</script>
+</body>
+</html>
