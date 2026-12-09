@@ -1438,13 +1438,15 @@ function askQuestion(q, ctx) {
       }
       if (q.type === 'chain') {
         let i = 0;
-        ans.innerHTML = `<div class="chain">${q.steps.map((st, k) => `<div class="cstep ${k ? 'dim' : ''}" data-s="${k}">${st.t.replace('__', `<span class="blank">?</span>`)}</div>`).join('')}</div>`;
+        // later steps stay hidden: their wording contains earlier answers
+        const stepHTML = k => q.steps[k].t.replace('__', `<span class="blank">?</span>`);
+        ans.innerHTML = `<div class="chain">${q.steps.map((st, k) => `<div class="cstep ${k ? 'dim' : ''}" data-s="${k}">${k ? `<span class="muted">Step ${k + 1}</span>` : stepHTML(0)}</div>`).join('')}</div>`;
         const stepEl = k => ans.querySelector(`[data-s="${k}"]`);
         keypad((s, reset) => {
           const v = valOf(s, false), st = q.steps[i];
           if (v === st.a) {
             const el = stepEl(i); el.classList.add('done'); el.querySelector('.blank').textContent = st.a; sfx.tone(660 + i * 90, 0, .1, 'square', .05); reset(); i++;
-            if (i >= q.steps.length) correct(el); else stepEl(i).classList.remove('dim');
+            if (i >= q.steps.length) correct(el); else { const nx = stepEl(i); nx.innerHTML = stepHTML(i); nx.classList.remove('dim'); }
           } else if (wrong(stepEl(i)) === 'retry') reset();
         });
         return;
